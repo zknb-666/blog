@@ -1,7 +1,10 @@
 ---
 title: "如何使用vercel在线部署网页"
 description: "神器vercel"
+cover: /images/posts/20220416/cover.jpg
 tags:
+  - 教程
+categories:
   - 教程
 ---
 # 前言
