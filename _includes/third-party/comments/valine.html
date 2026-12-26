@@ -1,0 +1,48 @@
+{% comment %} Port of layout/includes/third-party/comments/valine.pug {% endcomment %}
+{% assign v = site.data.butterfly.valine %}
+<script>
+  (() => {
+    const loadValine = async(el = document) => {
+      if (typeof Valine === 'function') initValine(el)
+      else {
+        await btf.getScript({{ site | bf_cdn: 'valine', '1.5.1', 'dist/Valine.min.js' | bf_json }})
+        initValine(el)
+      }
+    }
+    const initValine = (el) => {
+      const valineConfig = {
+        el: '#vcomment',
+        appId: {{ v.appId | bf_json }},
+        appKey: {{ v.appKey | bf_json }},
+        avatar: {{ v.avatar | bf_json }},
+        pageSize: {{ v.pageSize | default: 10 }},
+        lang: {{ v.lang | bf_json }},
+        highlight: {{ v.highlight | default: true }},
+        recordIP: {{ v.recordIP | default: false }},
+        serverURLs: {{ v.serverURLs | bf_json }},
+        emojiCDN: '',
+        emojiMaps: {},
+        path: window.location.pathname,
+        visitor: {{ v.visitor | default: false }},
+        ...{{ v.option | bf_json_obj }}
+      }
+      new Valine(valineConfig)
+      const bindChange = (el) => {
+        const commentBody = el.querySelector('.vcomment .vcards .vcontent')
+        if (commentBody) {
+          if (commentBody.offsetHeight > 180) el.querySelector('.vcomment .vcards .vcontent').classList.add('expand')
+          return
+        }
+        setTimeout(bindChange, 100)
+      }
+      bindChange(el)
+    }
+    {% if include.name == include.first or include.lazy %}
+    {% unless include.lazy %}btf.loadComment(document.getElementById('vcomment'), loadValine)
+    {% else %}loadValine()
+    {% endunless %}
+    {% else %}
+    window.loadOtherComment = loadValine
+    {% endif %}
+  })()
+</script>

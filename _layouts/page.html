@@ -1,17 +1,71 @@
 ---
 layout: default
+page_type: page
 ---
+{% assign error404_text = site | t: 'error404' %}
+{% assign bf = site.data.butterfly %}
+{% comment %} YAML parses `type: 404` as an integer; normalise so string comparisons work {% endcomment %}
+{% assign ptype = page.type | append: '' %}
+{% assign nc = '' %}
+{% if ptype == 'shuoshuo' or ptype == '404' %}{% assign nc = 'nc' %}{% endif %}
+{% assign comments_on = false %}
+{% if ptype != '404' and ptype != 'shuoshuo' and bf.comments.use.size > 0 and page.comments != false %}{% assign comments_on = true %}{% endif %}
+{% comment %} top_img === false && page.title -> .page-title (page.pug line 13) {% endcomment %}
+{% assign no_top = false %}
+{% if bf.disable_top_img or page.top_img == false %}{% assign no_top = true %}{% endif %}
+<div id="page" class="{{ nc }}">
+{% if no_top and page.title %}
+<div class="page-title">{{ page.title }}</div>
+{% endif %}
+{% case ptype %}
+{% when 'tags' %}
+<div class="tag-cloud-list text-center">{{ site | bf_tag_cloud_page: page.orderby }}</div>
+{% when 'link' %}
+<div class="container" id="article-container">
+<div class="flink">
+{% if site.data.link %}
+{% for grp in site.data.link %}
+{% if grp.class_name %}
+{{ site | bf_heading: grp.class_name }}
+{% endif %}
+{% if grp.class_desc %}<div class="flink-desc">{{ grp.class_desc }}</div>{% endif %}
+<div class="flink-list">
+{% for j in grp.link_list %}
+<div class="flink-list-item">
+<a href="{{ j.link }}" title="{{ j.name }}" target="_blank">
+<div class="flink-item-icon">
+<img class="no-lightbox" src="{{ j.avatar | relative_url }}" onerror='this.onerror=null;this.src="{{ bf.error_img.flink | relative_url }}"' alt="{{ j.name }}" />
+</div>
+<div class="flink-item-name">{{ j.name }}</div>
+<div class="flink-item-desc" title="{{ j.descr }}">{{ j.descr }}</div>
+</a>
+</div>
+{% endfor %}
+</div>
 
-<article class="post-container post-container--single" itemscope itemtype="http://schema.org/BlogPosting">
-  <header class="post-header">
-    <div class="post-meta">
-      <time datetime="{{page.date | date: date_to_xmlschema}}" itemprop="datePublished" class="post-meta__date date">{{page.date | date: "%F"}}</time>
-      <span class="post-meta__tags tags"></span>
-    </div>
-    <h1 class="post-title">{{ page.title }}</h1>
-  </header>
-
-  <section class="post">
-    {{ content }}
-  </section>
-</article>
+{% endfor %}
+{% endif %}
+{{ content }}
+</div>
+</div>
+{% when 'categories' %}
+<div class="category-lists">{{ site | bf_list_categories }}</div>
+{% when '404' %}
+<div class="error-content">
+<div class="error-img">
+<img src="{{ bf.error_404.background | default: bf.default_top_img | relative_url }}" alt="Page not found">
+</div>
+<div class="error-info">
+<h1 class="error_title">404</h1>
+<div class="error_subtitle">{{ bf.error_404.subtitle | default: error404_text }}</div>
+</div>
+</div>
+{% else %}
+<div class="container" id="article-container">
+{{ content }}
+</div>
+{% endcase %}
+{% if comments_on %}
+{% include third-party/comments.html %}
+{% endif %}
+</div>

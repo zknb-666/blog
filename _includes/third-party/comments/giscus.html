@@ -1,0 +1,48 @@
+{% comment %} Port of layout/includes/third-party/comments/giscus.pug {% endcomment %}
+{% assign g = site.data.butterfly.giscus %}
+{% assign url = g.js | default: 'https://giscus.app/client.js' %}
+{% assign origin = url | split: '://' | last | split: '/' | first %}
+<script>
+  (() => {
+    const option = {{ g.option | bf_json }}
+    const getGiscusTheme = theme => theme === 'dark' ? {{ g.theme.dark | bf_json }} : {{ g.theme.light | bf_json }}
+    const createScriptElement = config => {
+      const ele = document.createElement('script')
+      Object.entries(config).forEach(([key, value]) => {
+        ele.setAttribute(key, value)
+      })
+      return ele
+    }
+    const loadGiscus = (el = document, key) => {
+      const mappingConfig = { 'data-mapping': (option && option['data-mapping']) || {{ g.mapping | bf_json }} }
+      const giscusConfig = {
+        src: {{ url | bf_json }},
+        'data-repo': {{ g.repo | bf_json }},
+        'data-repo-id': {{ g.repo_id | bf_json }},
+        'data-category-id': {{ g.category_id | bf_json }},
+        'data-theme': getGiscusTheme(document.documentElement.getAttribute('data-theme')),
+        'data-reactions-enabled': '{{ g.reactions_enabled }}',
+        crossorigin: 'anonymous',
+        async: true,
+        ...option,
+        ...mappingConfig
+      }
+      el.querySelector('#giscus-wrap').appendChild(createScriptElement(giscusConfig))
+    }
+    const changeGiscusTheme = theme => {
+      const iframe = document.querySelector('#giscus-wrap iframe')
+      if (iframe) {
+        const message = { giscus: { setConfig: { theme: getGiscusTheme(theme) } } }
+        iframe.contentWindow.postMessage(message, {{ origin | prepend: 'https://' | bf_json }})
+      }
+    }
+    btf.addGlobalFn('themeChange', changeGiscusTheme, 'giscus')
+    {% if include.name == include.first or include.lazy %}
+    {% unless include.lazy %}btf.loadComment(document.getElementById('giscus-wrap'), loadGiscus)
+    {% else %}loadGiscus()
+    {% endunless %}
+    {% else %}
+    window.loadOtherComment = loadGiscus
+    {% endif %}
+  })()
+</script>

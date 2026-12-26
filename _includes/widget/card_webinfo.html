@@ -1,0 +1,76 @@
+{% assign bf = site.data.butterfly %}
+{% if bf.aside.card_webinfo.enable %}
+<div class="card-widget card-webinfo">
+<div class="item-headline">
+<i class="fas fa-chart-line">
+</i>
+<span>{{ site | t: 'aside.card_webinfo.headline' }}</span>
+</div>
+<div class="webinfo">
+{% if bf.aside.card_webinfo.post_count %}
+<div class="webinfo-item">
+<div class="item-name">{{ site | t: 'aside.card_webinfo.article_name' }} :</div>
+<div class="item-count">{{ site.posts.size }}</div>
+</div>
+{% endif %}
+{% if bf.aside.card_webinfo.runtime_date %}
+<div class="webinfo-item">
+<div class="item-name">{{ site | t: 'aside.card_webinfo.runtime.name' }} :</div>
+<div class="item-count" id="runtimeshow" data-publishDate="{{ bf.aside.card_webinfo.runtime_date | bf_runtime_date }}">
+<i class="fa-solid fa-spinner fa-spin">
+</i>
+</div>
+</div>
+{% endif %}
+{% if bf.wordcount.enable and bf.wordcount.total_wordcount %}
+<div class="webinfo-item">
+<div class="item-name">{{ site | t: 'aside.card_webinfo.site_wordcount' }} :</div>
+<div class="item-count">{{ site.posts | bf_totalcount }}</div>
+</div>
+{% endif %}
+{% if bf.umami_analytics.enable and bf.umami_analytics.UV_PV.site_uv %}
+<div class="webinfo-item">
+<div class="item-name">{{ site | t: 'aside.card_webinfo.site_uv_name' }} :</div>
+<div class="item-count" id="umami-site-uv">
+<i class="fa-solid fa-spinner fa-spin">
+</i>
+</div>
+</div>
+{% elsif bf.busuanzi.site_uv %}
+<div class="webinfo-item">
+<div class="item-name">{{ site | t: 'aside.card_webinfo.site_uv_name' }} :</div>
+<div class="item-count" id="busuanzi_value_site_uv">
+<i class="fa-solid fa-spinner fa-spin">
+</i>
+</div>
+</div>
+{% endif %}
+{% if bf.umami_analytics.enable and bf.umami_analytics.UV_PV.site_pv %}
+<div class="webinfo-item">
+<div class="item-name">{{ site | t: 'aside.card_webinfo.site_pv_name' }} :</div>
+<div class="item-count" id="umami-site-pv">
+<i class="fa-solid fa-spinner fa-spin">
+</i>
+</div>
+</div>
+{% elsif bf.busuanzi.site_pv %}
+<div class="webinfo-item">
+<div class="item-name">{{ site | t: 'aside.card_webinfo.site_pv_name' }} :</div>
+<div class="item-count" id="busuanzi_value_site_pv">
+<i class="fa-solid fa-spinner fa-spin">
+</i>
+</div>
+</div>
+{% endif %}
+{% if bf.aside.card_webinfo.last_push_date %}
+<div class="webinfo-item">
+<div class="item-name">{{ site | t: 'aside.card_webinfo.last_push_date.name' }} :</div>
+<div class="item-count" id="last-push-date" data-lastPushDate="{{ site | bf_now_xml }}">
+<i class="fa-solid fa-spinner fa-spin">
+</i>
+</div>
+</div>
+{% endif %}
+</div>
+</div>
+{% endif %}

@@ -1,0 +1,41 @@
+{% comment %} Port of layout/includes/third-party/comments/waline.pug {% endcomment %}
+{% assign w = site.data.butterfly.waline %}
+<script>
+  (() => {
+    const initWaline = () => {
+      const walineConfig = {
+        el: '#waline-wrap',
+        serverURL: {{ w.serverURL | bf_json }},
+        lang: {{ w.lang | bf_json }},
+        dark: 'html[data-theme="dark"]',
+        emoji: {{ w.emoji | bf_json }},
+        meta: {{ w.requiredFields | bf_json }},
+        login: {{ w.login | bf_json }},
+        wordLimit: {{ w.wordLimit | default: 0 }},
+        pageSize: {{ w.pageSize | default: 10 }},
+        pageview: {{ w.pageview | default: false }},
+        comment: {{ w.comment | default: false }},
+        imageUploader: {{ w.imageUploader | default: false }},
+        highlight: {{ w.highlight | default: true }},
+        ...{{ w.option | bf_json_obj }}
+      }
+      Waline.init(walineConfig)
+      Waline.commentCount({ serverURL: {{ w.serverURL | bf_json }} })
+    }
+    const loadWaline = async() => {
+      if (typeof Waline === 'function') initWaline()
+      else {
+        await btf.getCSS({{ site | bf_cdn: '@waline/client', '3.3.0', 'dist/waline.css' | bf_json }})
+        await btf.getScript({{ site | bf_cdn: '@waline/client', '3.3.0', 'dist/waline.umd.js' | bf_json }})
+        initWaline()
+      }
+    }
+    {% if include.name == include.first or include.lazy %}
+    {% unless include.lazy %}btf.loadComment(document.getElementById('waline-wrap'), loadWaline)
+    {% else %}loadWaline()
+    {% endunless %}
+    {% else %}
+    window.loadOtherComment = loadWaline
+    {% endif %}
+  })()
+</script>

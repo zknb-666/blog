@@ -1,0 +1,6 @@
+{% assign bf = site.data.butterfly %}
+{% if bf.aside.card_categories.enable and site.categories.size > 0 %}
+<div class="card-widget card-categories">
+{{ site | bf_aside_categories }}
+</div>
+{% endif %}

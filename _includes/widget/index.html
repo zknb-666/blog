@@ -1,0 +1,44 @@
+{% comment %} Port of layout/includes/widget/index.pug {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% assign pt = include.pt | default: 'page' %}
+{% assign has_toc = false %}
+{% if bf.aside.enable and page.aside != false %}
+{% if pt == 'post' %}{% assign toc_on = bf.toc.post %}{% elsif pt == 'page' %}{% assign toc_on = bf.toc.page %}{% else %}{% assign toc_on = false %}{% endif %}
+{% if page.toc != nil %}{% assign toc_on = page.toc %}{% endif %}
+{% if toc_on and page.content %}{% assign has_toc = page.content | bf_has_toc? %}{% endif %}
+{% endif %}
+<div class="aside-content" id="aside-content">
+{% if pt == 'post' %}
+{% assign simple = page | bf_toc_style_simple: site %}
+{% if has_toc and simple %}
+<div class="sticky_layout">
+{% include widget/card_post_toc.html %}
+</div>
+{% else %}
+{% include widget/card_author.html %}
+{% include widget/card_announcement.html %}
+{% include widget/card_top_self.html %}
+<div class="sticky_layout">
+{% if has_toc %}{% include widget/card_post_toc.html %}{% endif %}
+{% if page.series %}{% include widget/card_post_series.html %}{% endif %}
+{% include widget/card_recent_post.html %}
+{% include widget/card_ad.html %}
+</div>
+{% endif %}
+{% else %}
+{% include widget/card_author.html %}
+{% include widget/card_announcement.html %}
+{% include widget/card_top_self.html %}
+<div class="sticky_layout">
+{% if has_toc %}{% include widget/card_post_toc.html %}{% endif %}
+{% include widget/card_recent_post.html %}
+{% include widget/card_ad.html %}
+{% include widget/card_newest_comment.html %}
+{% include widget/card_categories.html %}
+{% include widget/card_tags.html %}
+{% include widget/card_archives.html %}
+{% include widget/card_webinfo.html %}
+{% include widget/card_bottom_self.html %}
+</div>
+{% endif %}
+</div>

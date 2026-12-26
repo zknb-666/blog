@@ -1,0 +1,965 @@
+# =============================================================================
+# Jekyll 的 Butterfly 主题配置 / Butterfly theme configuration for Jekyll
+# 对应 hexo-theme-butterfly/_config.yml（v5.7.3），键名沿用原版 / Mirrors hexo-theme-butterfly/_config.yml (v5.7.3). Keys follow the original
+# 命名，方便现有 Butterfly 用户复制 Hexo 配置 / naming so existing Butterfly users can copy their Hexo config here.
+# 如有疑问，请查阅文档 / If you have any questions, please refer to the documentation:
+# 中文文档 / Chinese: https://butterfly.js.org/
+# 英文文档 / English: https://butterfly.js.org/en/
+# =============================================================================
+
+theme_version: "5.7.3"
+framework_name: "Jekyll"
+theme_name: "Butterfly"
+
+# --------------------------------------
+# 导航设置 / Navigation Settings
+# --------------------------------------
+
+nav:
+  # 导航栏 Logo 图片 / Navigation bar logo image
+  logo:
+  display_title: true
+  display_post_title: true
+  # 是否固定导航栏 / Whether to fix navigation bar
+  fixed: false
+
+menu:
+  # 格式：名称: /路径/ || fas fa-图标 / Format: Name: /path/ || fas fa-icon
+  # 也支持嵌套分组 / Nested groups are also supported:
+  # List||fas fa-list:
+  #   Music: /music/ || fas fa-music
+  #   Movie: /movies/ || fas fa-video
+  首页: / || fas fa-home
+  归档: /archives/ || fas fa-archive
+  标签: /tags/ || fas fa-tags
+  分类: /categories/ || fas fa-folder-open
+  友链: /link/ || fas fa-link
+  关于: /about/ || fas fa-user
+  下载站: https://pan.zknb.top || fas fa-download
+
+# --------------------------------------
+# 代码块设置 / Code Blocks Settings
+# --------------------------------------
+
+code_blocks:
+  # 代码块主题 / Code block theme: darker / pale night / light / ocean / false
+  theme: light
+  macStyle: false
+  # 代码块高度限制（单位：px） / Code block height limit (unit: px)
+  height_limit: false
+  word_wrap: false
+
+  # 工具栏 / Toolbar
+  copy: true
+  language: true
+  # true：折叠代码块；false：展开代码块；none：展开代码块并隐藏按钮 / true: shrink the code blocks | false: expand the code blocks | none: expand code blocks and hide the button
+  shrink: false
+  fullpage: false
+
+# 社交媒体链接 / Social media links
+# 格式 / Format:
+#   icon: link || the description || color
+social:
+  fab fa-qq: https://wpa.qq.com/msgrd?v=3&uin=2865467965&site=qq&menu=yes || QQ || '#4a7dbe'
+  fab fa-bilibili: https://space.bilibili.com/343816815 || Bilibili || '#00a1d6'
+  fas fa-code-branch: https://gitee.com/zknb-666 || Gitee || '#c71d23'
+  fab fa-github: https://github.com/zknb-666 || Github || '#24292e'
+  fas fa-envelope: mailto:2865467965@qq.com || Email || '#4a7dbe'
+
+# --------------------------------------
+# 图片设置 / Image Settings
+# --------------------------------------
+
+favicon: /images/favicon.png
+
+avatar:
+  img: /images/avatar.jpg
+  effect: false
+
+# 禁用所有顶部横幅图片 / Disable all banner images
+disable_top_img: false
+
+# 页面未设置横幅图片时，显示 default_top_img / If the banner of page not setting, it will show the default_top_img
+default_top_img: /img/cover-6.svg
+
+# 首页横幅图片 / The banner image of index page
+index_img:  https://imgapi.cn/api.php?zd=zsy&fl=dongman
+
+# 归档页横幅图片 / The banner image of archive page
+archive_img:
+
+# 注意：指单个标签页，不是标签汇总页 / Note: tag page, not tags page
+tag_img:
+
+# 标签页横幅图片，可为每个标签单独设置 / The banner image of tag page, you can set the banner image for each tag
+# 格式 / Format:
+#  - tag name: xxxxx
+tag_per_img:
+
+# 注意：指单个分类页，不是分类汇总页 / Note: category page, not categories page
+category_img:
+
+# 分类页横幅图片，可为每个分类单独设置 / The banner image of category page, you can set the banner image for each category
+# 格式 / Format:
+#  - category name: xxxxx
+category_per_img:
+
+# 页脚背景图片 / The background image of footer
+footer_img: false
+
+# 网站背景 / Website Background
+# 可设置为颜色、图片 URL，或包含颜色和/或图片 URL 的数组 / Can set it to color, image URL or an array containing colors and/or image URLs
+# 使用数组时，每次加载都会随机选择一个背景 / If an array is provided, a random background will be selected from the array on each load
+background:
+
+cover:
+  # 是否禁用对应位置的封面 / Disable the cover or not
+  index_enable: true
+  aside_enable: true
+  archives_enable: true
+  # 未设置封面时显示默认封面 / When cover is not set, the default cover is displayed
+  default_cover: /img/cover-1.svg
+
+# 替换加载失败的图片 / Replace Broken Images
+error_img:
+  flink: /img/friend_404.gif
+  post_page: /img/404.jpg
+
+# 简洁的 404 页面 / A simple 404 page
+error_404:
+  enable: true
+  subtitle: '你来到了没有知识的荒原 :('
+  background: /img/error-page.png
+
+post_meta:
+  # 首页 / Home Page
+  page:
+    # 可选 / Choose: created / updated / both
+    date_type: created
+    # 可选 / Choose: date / relative
+    date_format: date
+    categories: true
+    tags: false
+    label: true
+  post:
+    # 可选 / Choose: left / center
+    position: left
+    # 可选 / Choose: created / updated / both
+    date_type: both
+    # 可选 / Choose: date / relative
+    date_format: date
+    categories: true
+    tags: true
+    label: true
+
+# --------------------------------------
+# 首页设置 / Index page settings
+# --------------------------------------
+
+# 首页 top_img 设置 / The top_img settings of home page
+# 默认：顶部图片全屏，站点信息居中 / default: top img - full screen, site info - middle
+# 站点信息位置，例如 300px/300em/300rem/10% / The position of site info, eg: 300px/300em/300rem/10%
+index_site_info_top:
+# 顶部图片高度，例如 300px/300em/300rem / The height of top_img, eg: 300px/300em/300rem
+index_top_img_height:
+
+# 首页副标题 / The subtitle on homepage
+subtitle:
+  enable: true
+  # 打字机效果 / Typewriter Effect
+  effect: true
+  # 自定义 typed.js / Customize typed.js
+  # https://github.com/mattboldt/typed.js/#customization
+  typed_option:
+  # 来源：调用第三方服务 API（仅中文） / Source - Call the third-party service API (Chinese only)
+  # 先显示来源内容，再显示 sub 中的内容 / It will show the source first, then show the content of sub
+  # 可选 / Choose: false/1/2/3
+  # false：禁用该功能 / false - disable the function
+  # 1 - hitokoto.cn
+  # 2 - https://api.aa1.cn/doc/yiyan.html
+  # 3 - jinrishici.com
+  source: 1
+  # 关闭打字机效果时，副标题只显示 sub 的第一行 / If you close the typewriter effect, the subtitle will only show the first line of sub
+  sub:
+    - 欢迎来到KevinZの破站~
+
+# 首页文章布局 / Article layout on the homepage
+# 1：封面在左，信息在右 / 1: Cover on the left, info on the right
+# 2：封面在右，信息在左 / 2: Cover on the right, info on the left
+# 3：封面和信息左右交替 / 3: Cover and info alternate between left and right
+# 4：封面在上，信息在下 / 4: Cover on top, info on the bottom
+# 5：信息显示在封面上 / 5: Info displayed on the cover
+# 6：瀑布流布局，封面在上、信息在下 / 6: Masonry layout - Cover on top, info on the bottom
+# 7：瀑布流布局，信息显示在封面上 / 7: Masonry layout - Info displayed on the cover
+index_layout: 3
+
+# 在首页显示文章简介 / Display the article introduction on homepage
+# 1：使用 description / 1: description
+# 2：优先显示 description，不存在时显示 auto_excerpt / 2: both (if the description exists, it will show description, or show the auto_excerpt)
+# 3：使用 auto_excerpt（默认） / 3: auto_excerpt (default)
+# false：不显示文章简介 / false: do not show the article introduction
+index_post_content:
+  method: 3
+  # method 为 2 或 3 时需要设置截取长度 / If you set method to 2 or 3, the length need to config
+  length: 500
+
+# --------------------------------------
+# 文章设置 / Post Settings
+# --------------------------------------
+
+toc:
+  post: true
+  page: false
+  number: true
+  expand: false
+  # 仅用于文章页 / Only for post
+  style_simple: false
+  scroll_percent: true
+
+post_copyright:
+  enable: true
+  decode: false
+  author_href:
+  license: CC BY-NC-SA 4.0
+  license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+# 赞助/赞赏 / Sponsor/reward
+reward:
+  enable: true
+  text: 打赏支持
+  QR_code:
+    - img: /images/payimg/weipayimg.png
+      link:
+      text: 微信
+    - img: /images/payimg/alipayimg.png
+      link:
+      text: 支付宝
+
+# 文章编辑 / Post edit
+# 方便在线浏览和编辑博客源代码 / Easily browse and edit blog source code online.
+post_edit:
+  enable: false
+  # url: https://github.com/user-name/repo-name/edit/branch-name/subdirectory-name/
+  # 例如 / For example: https://github.com/jerryc127/butterfly.js.org/edit/main/source/
+  url:
+
+# 相关文章 / Related Articles
+related_post:
+  enable: true
+  # 显示的文章数量 / Number of posts displayed
+  limit: 6
+  # 可选 / Choose: created / updated
+  date_type: created
+
+# 可选 / Choose: 1 / 2 / false
+# 1：“下一篇文章”链接到较早的文章 / 1: The 'next post' will link to old post
+# 2：“下一篇文章”链接到较新的文章 / 2: The 'next post' will link to new post
+# false：禁用文章分页 / false: disable pagination
+post_pagination: 1
+
+# 显示文章过期提醒 / Displays outdated notice for a post
+noticeOutdate:
+  enable: true
+  # 样式 / Style: simple / flat
+  style: flat
+  # 超过多少天后显示 / When will it be shown
+  limit_day: 365
+  # 位置 / Position: top / bottom
+  position: top
+  message_prev: 本文已于
+  message_next: 天前更新，部分内容可能已经过时。
+
+# --------------------------------------
+# 页脚设置 / Footer Settings
+# --------------------------------------
+footer:
+  nav:
+  owner:
+    enable: true
+    since: 2022
+  # 主题和框架版权信息 / Copyright of theme and framework
+  copyright:
+    enable: true
+    version: true
+  custom_text:
+
+# --------------------------------------
+# 侧栏设置 / Aside Settings
+# --------------------------------------
+
+aside:
+  enable: true
+  hide: false
+  # 在右下角按钮中显示隐藏侧栏的按钮 / Show the button to hide the aside in bottom right button
+  button: true
+  mobile: true
+  # 位置 / Position: left / right
+  position: right
+  display:
+    archive: true
+    tag: true
+    category: true
+  card_author:
+    enable: true
+    description:
+    button:
+      enable: true
+      icon: fab fa-github
+      text: Follow Me
+      link: https://github.com/zknb-666
+  card_announcement:
+    enable: true
+    content: 欢迎来到KevinZの破站~
+  card_recent_post:
+    enable: true
+    # 设置为 0 时显示全部 / If set 0 will show all
+    limit: 5
+    # 排序方式 / Sort: date / updated
+    sort: date
+  card_newest_comments:
+    enable: false
+    sort_order:
+    limit: 6
+    # 单位：分钟；数据保存到 localStorage / Unit: mins, save data to localStorage
+    storage: 10
+    avatar: true
+  card_categories:
+    enable: true
+    # 设置为 0 时显示全部 / If set 0 will show all
+    limit: 8
+    # 可选 / Choose: none / true / false
+    expand: none
+  card_tags:
+    enable: true
+    # 设置为 0 时显示全部 / If set 0 will show all
+    limit: 40
+    color: false
+    # 标签排序依据 / Order of tags, random/name/length
+    orderby: name
+    # 排序方向：1 为升序，-1 为降序 / Sort of order. 1, asc for ascending; -1, desc for descending
+    order: 1
+  card_archives:
+    enable: true
+    # 类型 / Type: monthly / yearly
+    type: monthly
+    # 示例 / Eg: YYYY年MM月
+    format: YYYY年MM月
+    # 排序方向：1 为升序，-1 为降序 / Sort of order. 1, asc for ascending; -1, desc for descending
+    order: -1
+    # 设置为 0 时显示全部 / If set 0 will show all
+    limit: 8
+  card_post_series:
+    enable: true
+    # 标题显示系列名称 / The title shows the series name
+    series_title: false
+    # 按标题或日期排序 / Order by title or date
+    orderBy: date
+    # 排序方向：1 为升序，-1 为降序 / Sort of order. 1, asc for ascending; -1, desc for descending
+    order: -1
+  card_webinfo:
+    enable: true
+    post_count: true
+    last_push_date: true
+    # 发布日期与当前时间的差值 / Time difference between publish date and now
+    # 格式：月/日/年 时间 或 年/月/日 时间 / Format: Month/Day/Year Time or Year/Month/Day Time
+    # 未启用此功能时留空 / Leave it empty if you don't enable this feature
+    runtime_date: 2022/03/18
+
+# --------------------------------------
+# 右下角按钮 / Bottom right button
+# --------------------------------------
+
+# 右下角按钮与页面底部的距离（默认单位：px） / The distance between the bottom right button and the bottom (default unit: px)
+rightside_bottom:
+
+# 繁体中文与简体中文转换 / Conversion between Traditional and Simplified Chinese
+translate:
+  enable: false
+  # 按钮文字 / The text of a button
+  default: 繁
+  # 网站语言（1：繁体中文；2：简体中文） / the language of website (1 - Traditional Chinese/ 2 - Simplified Chinese）
+  defaultEncoding: 2
+  # 延迟时间 / Time delay
+  translateDelay: 0
+  # 网站为简体中文时的按钮文字 / The text of the button when the language is Simplified Chinese
+  msgToTraditionalChinese: '繁'
+  # 网站为繁体中文时的按钮文字 / The text of the button when the language is Traditional Chinese
+  msgToSimplifiedChinese: '簡'
+
+# 阅读模式 / Read Mode
+readmode: true
+
+# 深色模式 / Dark Mode
+darkmode:
+  enable: true
+  # 深色/浅色模式切换按钮 / Toggle Button to switch dark/light mode
+  button: true
+  # 自动切换深色/浅色模式 / Switch dark/light mode automatically
+  # autoChangeMode: 1：跟随系统设置；系统不支持深色模式时，在下午 6 点至早上 6 点间使用深色模式 / autoChangeMode: 1  Following System Settings, if the system doesn't support dark mode, it will switch dark mode between 6 pm to 6 am
+  # autoChangeMode: 2：始终在下午 6 点至早上 6 点间切换深色模式 / autoChangeMode: 2  Switch dark mode between 6 pm to 6 am
+  # autoChangeMode: false：关闭自动切换 / autoChangeMode: false
+  autoChangeMode: false
+  # 设置浅色模式时间，取值 0–24；留空时默认为 6 和 18 / Set the light mode time. The value is between 0 and 24. If not set, the default value is 6 and 18
+  start:
+  end:
+
+# 在回到顶部按钮中显示滚动百分比 / Show scroll percent in scroll-to-top button
+rightside_scroll_percent: false
+
+# 除非了解其作用，否则不要修改以下设置 / Don't modify the following settings unless you know how they work
+# 可选 / Choose: readmode,translate,darkmode,hideAside,toc,chat,comment
+# 不要重复填写同一个值 / Don't repeat the same value
+rightside_item_order:
+  enable: false
+  # 默认 / Default: readmode,translate,darkmode,hideAside
+  hide:
+  # 默认 / Default: toc,chat,comment
+  show:
+
+# 右下角设置按钮动画 / Animation for the bottom right config button
+rightside_config_animation: true
+
+# --------------------------------------
+# 全局设置 / Global Settings
+# --------------------------------------
+
+anchor:
+  # 滚动页面时，URL 会根据标题 ID 更新 / When you scroll, the URL will update according to header id.
+  auto_update: false
+  # 点击标题时滚动页面并更新锚点 / Click the headline to scroll and update the anchor
+  click_to_scroll: false
+
+photofigcaption: false
+
+copy:
+  enable: true
+  # 在复制的内容后添加版权信息 / Add the copyright information after copied content
+  copyright:
+    enable: false
+    limit_count: 150
+
+wordcount:
+  enable: true
+  # 在文章元信息中显示文章字数 / Display the word count of the article in post meta
+  post_wordcount: true
+  # 在文章元信息中显示预计阅读时间 / Display the time to read the article in post meta
+  min2read: true
+  # 在侧栏网站信息中显示全站总字数 / Display the total word count of the website in aside's webinfo
+  total_wordcount: true
+
+# 使用不蒜子统计网站 PV/UV / Busuanzi count for PV / UV in site
+busuanzi:
+  site_uv: false
+  site_pv: false
+  page_pv: false
+
+# --------------------------------------
+# 数学公式 / Math
+# --------------------------------------
+
+# 关于 per_page / About the per_page
+# 设为 true 时，每个页面都会加载 MathJax/KaTeX 脚本 / if you set it to true, it will load mathjax/katex script in each page
+# 设为 false 时，根据页面设置加载脚本（在 front-matter 中添加 mathjax: true 或 katex: true） / if you set it to false, it will load mathjax/katex script according to your setting (add the 'mathjax: true' or 'katex: true' in page's front-matter)
+math:
+  # 可选 / Choose: mathjax, katex
+  # 不需要数学公式时留空 / Leave it empty if you don't need math
+  use:
+  per_page: true
+  hide_scrollbar: false
+
+  mathjax:
+    # 启用右键上下文菜单 / Enable the contextual menu
+    enableMenu: true
+    # 控制公式编号方式 / Choose: all / ams / none, This controls whether equations are numbered and how
+    tags: none
+
+  katex:
+    # 启用复制 KaTeX 公式 / Enable the copy KaTeX formula
+    copy_tex: false
+
+# --------------------------------------
+# 搜索 / Search
+# --------------------------------------
+
+search:
+  # 可选 / Choose: local_search / algolia_search
+  # 不需要搜索时留空 / leave it empty if you don't need search
+  use: local_search
+  placeholder: 搜索文章
+
+  # Algolia 搜索 / Algolia Search
+  algolia_search:
+    # 每页搜索结果数量 / Number of search results per page
+    hitsPerPage: 6
+
+  # 本地搜索 / Local Search
+  local_search:
+    # 页面加载时预加载搜索数据 / Preload the search data when the page loads.
+    preload: false
+    # 每篇文章显示前 n 条结果，设为 -1 时显示全部 / Show top n results per article, show all results by setting to -1
+    top_n_per_article: 1
+    # 将 HTML 转义字符串还原为可读文本 / Unescape html strings to the readable one.
+    unescape: false
+    # 启用搜索结果分页 / Enable pagination for search results
+    pagination:
+      enable: false
+      # 每页搜索结果数量 / Number of search results per page
+      hitsPerPage: 8
+    CDN:
+
+# --------------------------------------
+# 分享系统 / Share System
+# --------------------------------------
+
+share:
+  # 可选 / Choose: sharejs / addtoany
+  # 不需要分享功能时留空 / Leave it empty if you don't need share
+  use: sharejs
+
+  # Share.js 分享组件 / Share.js
+  # https://github.com/overtrue/share.js
+  sharejs:
+    sites: facebook,x,wechat,weibo,qq
+
+  # AddToAny 分享组件 / AddToAny
+  # https://www.addtoany.com/
+  addtoany:
+    item: facebook,x,wechat,sina_weibo,facebook_messenger,email,copy_link
+
+# --------------------------------------
+# 评论系统 / Comments System
+# --------------------------------------
+
+comments:
+  # 最多启用两个评论系统，第一个默认显示 / Up to two comments system, the first will be shown as default
+  # 不需要评论功能时留空 / Leave it empty if you don't need comments
+  # 可选 / Choose: Disqus/Disqusjs/Livere/Gitalk/Valine/Waline/Utterances/Facebook Comments/Twikoo/Giscus/Remark42/Artalk
+  # 两个评论系统的填写格式 / Format of two comments system : Disqus,Waline
+  use: [Livere]
+  # 在按钮旁显示评论系统名称 / Display the comment name next to the button
+  text: true
+  # 懒加载：评论元素进入浏览器视口时再加载评论系统 / Lazyload: The comment system will be load when comment element enters the browser's viewport.
+  # 设为 true 时，评论数量统计会失效 / If you set it to true, the comment count will be invalid
+  lazyload: false
+  # 在文章顶部图片中显示评论数量 / Display comment count in post's top_img
+  count: false
+  # 在首页显示评论数量 / Display comment count in Home Page
+  card_post_count: false
+
+# Disqus 评论系统 / Disqus
+# https://disqus.com/
+disqus:
+  shortname:
+
+# Disqus 替代方案：通过 Disqus API 渲染评论 / Alternative Disqus - Render comments with Disqus API
+# https://github.com/SukkaW/DisqusJS
+disqusjs:
+  api:
+  apikey:
+  shortname:
+  url:
+
+# Livere 评论系统 / Livere
+# https://www.livere.com/
+livere:
+  uid: KZBTlPdTKUrttT2iv2Vx
+
+# Gitalk 评论系统 / Gitalk
+# https://github.com/gitalk/gitalk
+gitalk:
+  client_id:
+  client_secret:
+  repo:
+  owner:
+  admin:
+  language: zh-CN
+  per_page: 10
+  distraction_free_mode: true
+  pager_direction: last
+  create_issue_manually: false
+
+# Valine 评论系统 / Valine
+# https://valine.js.org
+valine:
+  appId:
+  appKey:
+  avatar: monsterid
+  pageSize: 10
+  lang: zh-CN
+  # 将 Valine 访客统计用作页面浏览量 / Use Valine visitor count as the page view count
+  visitor: false
+  highlight: true
+  recordIP: false
+  # 适用于国内自定义域名用户；海外版会自动检测，无需手动填写 / This configuration is suitable for domestic custom domain name users, overseas version will be automatically detected (no need to manually fill in)
+  serverURLs:
+  emoji:
+  enableQQ: false
+  requiredFields: []
+
+# Waline：从 Valine 派生、带后端支持的简洁评论系统 / Waline - A simple comment system with backend support fork from Valine
+# https://waline.js.org/
+waline:
+  serverURL:
+  lang: zh-CN
+  visitor: false
+  avatar: monsterid
+  emoji:
+    - https://unpkg.com/@waline/emojis@1.1.0/weibo
+  requiredFields: []
+  login: enable
+  wordLimit: 0
+  pageSize: 10
+  imageUploader: false
+  highlight: true
+  # 将 Waline 页面浏览统计用作页面浏览量 / Use Waline pageview count as the page view count
+  pageview: false
+  comment: false
+
+# Utterances 评论系统 / Utterances
+# https://utteranc.es/
+utterances:
+  repo:
+  # Issue 映射方式 / Issue Mapping: pathname/url/title/og:title
+  issue_term: pathname
+  issue_number:
+  theme:
+  label:
+
+# Facebook 评论插件 / Facebook Comments Plugin
+# https://developers.facebook.com/docs/plugins/comments/
+facebook_comments:
+  app_id:
+  # 可选 / optional
+  user_id:
+  num_posts: 10
+  # 可选 / Choose: social / time / reverse_time
+  order_by: social
+  lang: zh_CN
+  count: 5
+  mobile: true
+
+# Twikoo 评论系统 / Twikoo
+# https://github.com/imaegoo/twikoo
+twikoo:
+  envId:
+  region:
+  # 将 Twikoo 访客统计用作页面浏览量 / Use Twikoo visitor count as the page view count
+  visitor: false
+  option:
+
+# Giscus 评论系统 / Giscus
+# https://giscus.app/
+giscus:
+  repo:
+  repo_id:
+  category:
+  category_id:
+  theme:
+    light: light
+    dark: dark
+  mapping: pathname
+  reactions_enabled: 1
+  emit_metadata: 0
+  input_position: top
+  lang: zh-CN
+  hotkey:
+
+# Remark42 评论系统 / Remark42
+# https://remark42.com/docs/configuration/frontend/
+remark42:
+  host:
+  site:
+  locale:
+
+# Artalk 评论系统 / Artalk
+# https://artalk.js.org/guide/frontend/config.html
+artalk:
+  server:
+  site:
+  # 将 Artalk 访客统计用作页面浏览量 / Use Artalk visitor count as the page view count
+  visitor: false
+  option:
+
+# --------------------------------------
+# 图片灯箱设置 / Lightbox Settings
+# --------------------------------------
+
+# 可选 / Choose: fancybox / medium_zoom / false
+# https://github.com/francoischalifour/medium-zoom
+# https://fancyapps.com/fancybox/
+# 不需要灯箱时留空 / Leave it empty if you don't need lightbox
+lightbox: medium_zoom
+
+# --------------------------------------
+# 其他设置 / Other Settings
+# --------------------------------------
+
+# https://github.com/MoOx/pjax
+pjax:
+  enable: true
+  # 从 PJAX 中排除指定页面，例如 '/music/' / Exclude the specified pages from pjax, such as '/music/'
+  exclude:
+    # - /xxxxxx/
+
+# Snackbar：Toast 通知 / Snackbar - Toast Notification
+# https://github.com/polonel/SnackBar
+# 位置 / position: top-left / top-center / top-right / bottom-left / bottom-center / bottom-right
+snackbar:
+  enable: false
+  position: bottom-left
+  # 浅色和深色模式下 Toast 通知的背景色 / The background color of Toast Notification in light mode and dark mode
+  bg_light: '#49b1f5'
+  bg_dark: '#1f1f1f'
+
+# Instant.page 页面预加载 / Instant.page
+# https://instant.page/
+instantpage: false
+
+# 懒加载 / Lazyload
+# https://github.com/verlok/vanilla-lazyload
+lazyload:
+  enable: false
+  # 使用浏览器原生懒加载，替代 vanilla-lazyload / Use browser's native lazyload instead of vanilla-lazyload
+  native: false
+  # 指定使用懒加载的范围 / Specify the field to use lazyload (site or post)
+  field: site
+  placeholder:
+  blur: false
+
+preconnect: false
+
+# 渐进式 Web 应用 / PWA
+# 参见 / See https://github.com/JLHwung/hexo-offline
+# ---------------
+pwa:
+  enable: false
+  manifest:
+  apple_touch_icon:
+  favicon_32_32:
+  favicon_16_16:
+  mask_icon:
+
+# Open Graph 元标签 / Open graph meta tags
+# https://hexo.io/docs/helpers#open-graph
+Open_Graph_meta:
+  enable: true
+
+# 结构化数据 / Structured Data
+# https://developers.google.com/search/docs/guides/intro-structured-data
+structured_data:
+  enable: false
+  # 结构化数据中使用的网站备用名称 / Alternate name for the site, used in structured data
+  # 格式 / Format: ['name1', 'name2']
+  alternate_name:
+
+# 添加浏览器厂商前缀以确保兼容性 / Add the vendor prefixes to ensure compatibility
+css_prefix: true
+
+# 代码注入 / Inject
+# 在 head 末尾（</head> 前）和 body 末尾（</body> 前）插入代码 / Insert the code to head (before '</head>' tag) and the bottom (before '</body>' tag)
+inject:
+  head: []
+    # - <link rel="stylesheet" href="/xxx.css">
+  bottom: []
+    # - <script src="xxxx"></script>
+
+# --------------------------------------
+# 标签插件设置 / Tag Plugins settings
+# --------------------------------------
+
+# 文章系列 / Series
+series:
+  enable: false
+  # 按标题或日期排序 / Order by title or date
+  orderBy: title
+  # 排序方向：1 为升序，-1 为降序 / Sort of order. 1, asc for ascending; -1, desc for descending
+  order: 1
+  number: true
+
+# ABCJS：ABC 乐谱插件 / ABCJS - The ABC Music Notation Plugin
+# https://github.com/paulrosen/abcjs
+abcjs:
+  enable: false
+  per_page: true
+
+# Mermaid 图表 / Mermaid
+# https://github.com/mermaid-js/mermaid
+mermaid:
+  enable: false
+  # 使用代码块编写 Mermaid 图表 / Write Mermaid diagrams using code blocks
+  code_write: false
+  # 内置主题 / built-in themes: default / forest / dark / neutral
+  theme:
+    light: default
+    dark: dark
+  # 启用“在新标签页打开”按钮，在独立窗口查看图表 / Enable "Open in New Tab" button to view diagram in a separate window
+  open_in_new_tab: true
+  # 启用图表缩放和平移交互 / Enable zoom and pan interactions on diagrams
+  zoom_pan: true
+
+# Chart.js 图表 / chartjs
+# 参见 / see https://www.chartjs.org/docs/latest/
+chartjs:
+  enable: false
+
+# Note：Bootstrap 提示框 / Note - Bootstrap Callout
+note:
+  # Note 标签样式可选值 / Note tag style values:
+  # - simple：旧版 bs-callout 提示样式，默认 / - simple    bs-callout old alert style. Default.
+  # - modern：新版（v2-v3）bs-callout 提示样式 / - modern    bs-callout new (v2-v3) alert style.
+  # - flat：带背景的扁平提示样式，类似 Mozilla 或 StackOverflow / - flat      flat callout style with background, like on Mozilla or StackOverflow.
+  # - disabled：禁用 Note 标签的所有 CSS 样式导入 / - disabled  disable all CSS styles import of note tag.
+  style: flat
+  icons: true
+  border_radius: 3
+  # modern 和 flat 样式背景提亮偏移百分比（modern：-12 | 12；flat：-18 | 6） / Offset lighter of background in % for modern and flat styles (modern: -12 | 12; flat: -18 | 6).
+  # 同样应用于 label 标签变量；Note 标签禁用时此选项仍可使用 / Offset also applied to label tag variables. This option can work with disabled note tag.
+  light_bg_offset: 0
+
+# 分类页和标签页的用户界面设置 / The user interface setting of category and tag page
+# 可选：index 使用首页 UI，default 使用归档页 UI / Choose: index - same as Homepage UI / default - same as archives UI
+# 留空或填写 index / leave it empty or index
+tag_ui: default
+category_ui: default
+
+# --------------------------------------
+# 站点验证 / Verification
+# --------------------------------------
+
+site_verification:
+  # - name: google-site-verification
+  #   content: xxxxxx
+  # - name: baidu-site-verification
+  #   content: xxxxxxx
+
+# --------------------------------------
+# 网站分析 / Analysis
+# --------------------------------------
+
+# https://analytics.google.com/analytics/web/
+google_analytics:
+
+# https://tongji.baidu.com/web/welcome/login
+baidu_analytics: 1dcd2e7b4004f0ffde16aa82c7bac2b7
+
+# https://www.cloudflare.com/zh-tw/web-analytics/
+cloudflare_analytics:
+
+# https://clarity.microsoft.com/
+microsoft_clarity:
+
+# https://umami.is/
+umami_analytics:
+  enable: false
+  website_id:
+  js_url:
+  UV_PV:
+    site_uv: false
+    site_pv: false
+    page_pv: false
+
+# https://www.googletagmanager.com/
+google_tag_manager:
+  tag_id:
+  # 可选 / optional
+  domain:
+
+# --------------------------------------
+# 美化 / 效果 / Beautify / Effect
+# --------------------------------------
+
+# 网站标题和副标题的字体设置 / Font settings for the site title and site subtitle
+blog_title_font:
+  font_link:
+  font_family:
+
+# 全局字体设置 / Global font settings
+# 除非了解其作用，否则不要修改以下设置 / Don't modify the following settings unless you know how they work
+font:
+  global_font_size:
+  code_font_size:
+  font_family:
+  code_font_family:
+
+# 分隔线图标设置 / The setting of divider icon
+hr_icon:
+  enable: true
+  # Font Awesome 图标的 Unicode 值，例如 '\3423' / The unicode value of Font Awesome icon, such as '\3423'
+  icon:
+  icon_top:
+
+# 文章内容美化配置 / Configuration for beautifying the content of the article
+beautify:
+  enable: false
+  # 指定美化范围 / Specify the field to beautify (site or post)
+  field: post
+  # 指定标题前缀图标，例如 '\f0c1' / Specify the icon to be used as a prefix for the title, such as '\f0c1'
+  title_prefix_icon:
+  # 指定标题前缀图标颜色，例如 '#F47466' / Specify the color of the title prefix icon, such as '#F47466'
+  title_prefix_icon_color:
+
+# 打字机效果 / Typewriter Effect
+# https://github.com/disjukr/activate-power-mode
+activate_power_mode:
+  enable: false
+
+# 背景效果 / Background effects
+# --------------------------------------
+
+# 彩带背景 / canvas_ribbon
+# 参见 / See: https://github.com/hustcc/ribbon.js
+canvas_ribbon:
+  enable: false
+
+# 飘动彩带 / Fluttering Ribbon
+canvas_fluttering_ribbon:
+  enable: false
+
+# 粒子连线背景 / canvas_nest
+# https://github.com/hustcc/canvas-nest.js
+canvas_nest:
+  enable: false
+
+# 鼠标点击效果：烟花 / Mouse click effects: fireworks
+fireworks:
+  enable: false
+
+# 鼠标点击效果：爱心 / Mouse click effects: Heart symbol
+click_heart:
+  enable: false
+
+# 鼠标点击效果：文字 / Mouse click effects: words
+clickShowText:
+  enable: false
+
+# 页面过渡动画 / Page Transition
+enter_transitions: true
+
+# 默认显示模式：light（默认）或 dark / Default display mode - light (default) / dark
+display_mode: light
+
+# --------------------------------------
+# CDN 设置 / CDN Settings
+# 除非了解其作用，否则不要修改以下设置 / Don't modify the following settings unless you know how they work
+# 此 Jekyll 移植版从 /css 和 /js 加载内部文件 / Internal files are served from /css and /js in this Jekyll port.
+# --------------------------------------
+CDN:
+  # 内部和第三方脚本的 CDN 提供商 / The CDN provider for internal and third-party scripts
+  # 两者均可选 / Options for both: local/jsdelivr/unpkg/cdnjs/custom
+  internal_provider: local
+  third_party_provider: unpkg
+
+  # 是否在 URL 中添加版本号 / Add version number to url, true or false
+  version: true
+
+  # 可通过 option 为各个资源提供自定义 URL / Custom URLs can be supplied for individual assets through option
+  option:
+
+# 本地主题资源 / Local theme assets
+asset:
+  main_css: /css/index.css
+  utils: /js/utils.js
+  main: /js/main.js
+  local_search: /js/search/local-search.js
+  translate:
+  tw_cn: /js/tw_cn.js

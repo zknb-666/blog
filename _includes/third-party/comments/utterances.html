@@ -1,0 +1,39 @@
+{% comment %} Port of layout/includes/third-party/comments/utterances.pug {% endcomment %}
+{% assign u = site.data.butterfly.utterances %}
+{% assign url = u.js | default: 'https://utteranc.es/client.js' %}
+{% assign origin = url | split: '://' | last | split: '/' | first %}
+<script>
+  (() => {
+    const option = {{ u.option | bf_json }}
+    const getUtterancesTheme = theme => theme === 'dark' ? {{ u.theme.dark | bf_json }} : {{ u.theme.light | bf_json }}
+    const loadUtterances = (el = document, key) => {
+      const config = {
+        src: {{ url | bf_json }},
+        repo: {{ u.repo | bf_json }},
+        theme: getUtterancesTheme(document.documentElement.getAttribute('data-theme')),
+        crossorigin: 'anonymous',
+        async: true,
+        ...option,
+        'issue-term': (option && option['issue-term']) || {{ u.issue_term | bf_json }}
+      }
+      const ele = document.createElement('script')
+      Object.entries(config).forEach(([key, value]) => ele.setAttribute(key, value))
+      el.querySelector('#utterances-wrap').appendChild(ele)
+    }
+    const changeUtterancesTheme = theme => {
+      const iframe = document.querySelector('#utterances-wrap iframe')
+      if (iframe) {
+        const message = { type: 'set-theme', theme: getUtterancesTheme(theme) }
+        iframe.contentWindow.postMessage(message, {{ origin | prepend: 'https://' | bf_json }})
+      }
+    }
+    btf.addGlobalFn('themeChange', changeUtterancesTheme, 'utterances')
+    {% if include.name == include.first or include.lazy %}
+    {% unless include.lazy %}btf.loadComment(document.getElementById('utterances-wrap'), loadUtterances)
+    {% else %}loadUtterances()
+    {% endunless %}
+    {% else %}
+    window.loadOtherComment = loadUtterances
+    {% endif %}
+  })()
+</script>

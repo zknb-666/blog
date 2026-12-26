@@ -1,0 +1,26 @@
+- class_name: 推荐站点
+  class_desc: 优质的技术博客
+  link_list:
+    - name: Butterfly
+      link: https://butterfly.js.org/
+      avatar: /img/cover-1.svg
+      descr: Butterfly 官方文档
+    - name: Hexo
+      link: https://hexo.io/
+      avatar: /img/cover-2.svg
+      descr: 快速、简洁且高效的博客框架
+    - name: Jekyll
+      link: https://jekyllrb.com/
+      avatar: /img/cover-3.svg
+      descr: 将纯文本转换为静态网站
+- class_name: 朋友们
+  class_desc: 一些朋友的博客
+  link_list:
+    - name: 张三的博客
+      link: https://example.com/zhangsan
+      avatar: /img/cover-4.svg
+      descr: 前端开发
+    - name: 李四
+      link: https://example.com/lisi
+      avatar: /img/cover-5.svg
+      descr: 后端开发

@@ -1,8 +1,8 @@
 ---
-layout: post
-title: "如何使用vercel在线部署网页" 
+title: "如何使用vercel在线部署网页"
 description: "神器vercel"
-tag: 教程
+tags:
+  - 教程
 ---
 # 前言
 我们在github在线部署的博客，在国内速度缓慢甚至无法访问，而在gitee部署网站，速度是上去了，可是不稳+无法绑定域名，很不爽.于是又去寻找其他的在线托管服务，始终没有满意的

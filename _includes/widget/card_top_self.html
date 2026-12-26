@@ -1,0 +1,14 @@
+{% if site.data.widget and site.data.widget.top %}
+{% for item in site.data.widget.top %}
+<div class="card-widget {{ item.class_name }}"{% if item.id_name %} id="{{ item.id_name }}"{% endif %}>
+<div class="item-headline">
+<i class="{{ item.icon }}">
+</i>
+<span>{{ item.name }}</span>
+</div>
+<div class="item-content">
+{{ item.html }}
+</div>
+</div>
+{% endfor %}
+{% endif %}

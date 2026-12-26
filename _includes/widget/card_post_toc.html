@@ -1,0 +1,15 @@
+{% assign bf = site.data.butterfly %}
+<div class="card-widget" id="card-toc">
+<div class="item-headline">
+<i class="fas fa-stream">
+</i>
+<span>{{ site | t: 'aside.card_toc' }}</span>
+<span class="toc-percentage">
+</span>
+</div>
+{% assign expand = page | bf_toc_expand: site %}
+{% assign numbered = page | bf_toc_number: site %}
+<div class="toc-content{% if expand %} is-expand{% endif %}">
+{{ page.content | bf_toc: numbered }}
+</div>
+</div>

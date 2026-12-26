@@ -1,0 +1,36 @@
+{% assign bf = site.data.butterfly %}
+{% if bf.aside.card_author.enable %}
+<div class="card-widget card-info text-center">
+<div class="avatar-img">
+<img src="{{ bf.avatar.img | relative_url }}" onerror="this.onerror=null;this.src='{{ bf.error_img.flink | relative_url }}'" alt="avatar"/>
+</div>
+<div class="author-info-name">{{ site.author }}</div>
+<div class="author-info-description">{{ bf.aside.card_author.description | default: site.description }}</div>
+<div class="site-data">
+<a href="{{ '/archives/' | relative_url }}">
+<div class="headline">{{ site | t: 'aside.articles' }}</div>
+<div class="length-num">{{ site.posts.size }}</div>
+</a>
+<a href="{{ '/tags/' | relative_url }}">
+<div class="headline">{{ site | t: 'aside.tags' }}</div>
+<div class="length-num">{{ site.tags.size }}</div>
+</a>
+<a href="{{ '/categories/' | relative_url }}">
+<div class="headline">{{ site | t: 'aside.categories' }}</div>
+<div class="length-num">{{ site | bf_categories_count }}</div>
+</a>
+</div>
+{% if bf.aside.card_author.button.enable %}
+<a id="card-info-btn"{% if bf.aside.card_author.button.link contains 'http' %} target="_blank" rel="noopener"{% endif %} href="{{ bf.aside.card_author.button.link }}">
+<i class="{{ bf.aside.card_author.button.icon }}">
+</i>
+<span>{{ bf.aside.card_author.button.text }}</span>
+</a>
+{% endif %}
+{% if bf.social %}
+<div class="card-info-social-icons">
+{% include header/social.html %}
+</div>
+{% endif %}
+</div>
+{% endif %}

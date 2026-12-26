@@ -1,31 +1,51 @@
 ---
 layout: default
+page_type: post
 ---
-
-<head>
-  <link rel="stylesheet" href="{{ "/css/post.css" | prepend: site.baseurl }}">
-</head>
-
-<article class="post-container post-container--single" itemscope itemtype="http://schema.org/BlogPosting">
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    <div class="post-meta">
-      <svg t="1660013553321" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="14070" width="15" height="15"><path d="M112 880c0 17.7 14.3 32 32 32h736c17.7 0 32-14.3 32-32V460H112v420z m768-696H712v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H384v-64c0-4.4-3.6-8-8-8h-56c-4.4 0-8 3.6-8 8v64H144c-17.7 0-32 14.3-32 32v176h800V216c0-17.7-14.3-32-32-32z" p-id="14071" fill="#707070"></path></svg>
-      <time datetime="{{page.date | date: date_to_xmlschema}}" itemprop="datePublished" class="post-meta__date date">{{page.date | date: "%F"}}</time>
-      | 阅读: <span id="vercount_value_page_pv"><span class="loadervercount"></span></span>
-    </div>
-  </header>
-
-  {% if site.enableToc %}
-    <h2 class="post-title">目录</h2>
-    {% include toc.html html=content %}
-  {% endif %}
-
-  <section class="post">
-    {{ content }}
-  </section>
-
+{% assign bf = site.data.butterfly %}
+{% assign upd = page.updated | default: page.date %}
+{% assign comments_on = false %}
+{% if bf.comments.use.size > 0 and page.comments != false %}{% assign comments_on = true %}{% endif %}
+<div id="post">
+{% if bf.noticeOutdate.enable and page.noticeOutdate != false %}
+{% capture notice %}{"limitDay":{{ bf.noticeOutdate.limit_day }},"messagePrev":{{ bf.noticeOutdate.message_prev | bf_json }},"messageNext":{{ bf.noticeOutdate.message_next | bf_json }},"postUpdate":{{ upd | bf_full_date: site | bf_json }}}{% endcapture %}
+{% if bf.noticeOutdate.position == 'top' %}
+<div id="post-outdate-notice" data="{{ notice | strip | escape }}" hidden></div>
+<article class="container post-content" id="article-container">
+{{ content }}
 </article>
-
-{% include reward.html %}
-{% include comments.html %}
+{% else %}
+<article class="container post-content" id="article-container">
+{{ content }}
+</article>
+<div id="post-outdate-notice" data="{{ notice | strip | escape }}" hidden></div>
+{% endif %}
+{% else %}
+<article class="container post-content" id="article-container">
+{{ content }}
+</article>
+{% endif %}
+{% include post/copyright.html %}
+<div class="tag_share">
+{% if page.tags.size > 0 and bf.post_meta.post.tags %}
+<div class="post-meta__tag-list">
+{% for tg in page.tags %}
+<a class="post-meta__tags" href="{{ site | bf_tag_url: tg }}">{{ tg }}</a>
+{% endfor %}
+</div>
+{% endif %}
+{% if bf.share.use %}
+{% include third-party/share.html %}
+{% endif %}
+</div>
+{% if bf.reward.enable and bf.reward.QR_code %}
+{% include post/reward.html %}
+{% endif %}
+{% include pagination.html mode='post' %}
+{% if bf.related_post.enable %}
+{{ page | bf_related_posts: site }}
+{% endif %}
+{% if comments_on %}
+{% include third-party/comments.html %}
+{% endif %}
+</div>

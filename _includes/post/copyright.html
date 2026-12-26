@@ -1,0 +1,32 @@
+{% comment %} Port of layout/includes/post/post-copyright.pug {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% if bf.post_copyright.enable and page.copyright != false %}
+{% assign author = page.copyright_author | default: site.author %}
+{% assign author_href = page.copyright_author_href | default: bf.post_copyright.author_href | default: site.url %}
+{% if page.copyright_url %}{% assign url = page.copyright_url %}{% else %}{% assign url = site.url | append: page.url %}{% endif %}
+{% assign info = site | t: 'post.copyright.copyright_content', bf.post_copyright.license_url, bf.post_copyright.license, site.url, site.title %}
+<div class="post-copyright">
+<div class="post-copyright__author">
+<span class="post-copyright-meta">
+<i class="fas fa-circle-user fa-fw">
+</i>{{ site | t: 'post.copyright.author' }}: </span>
+<span class="post-copyright-info">
+<a href="{{ author_href }}">{{ author }}</a>
+</span>
+</div>
+<div class="post-copyright__type">
+<span class="post-copyright-meta">
+<i class="fas fa-square-arrow-up-right fa-fw">
+</i>{{ site | t: 'post.copyright.link' }}: </span>
+<span class="post-copyright-info">
+<a href="{{ url }}">{{ url }}</a>
+</span>
+</div>
+<div class="post-copyright__notice">
+<span class="post-copyright-meta">
+<i class="fas fa-circle-exclamation fa-fw">
+</i>{{ site | t: 'post.copyright.copyright_notice' }}: </span>
+<span class="post-copyright-info">{{ info }}</span>
+</div>
+</div>
+{% endif %}

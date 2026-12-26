@@ -1,0 +1,14 @@
+{% assign bf = site.data.butterfly %}
+{% assign first = bf.comments.use | first %}
+{% if bf.aside.card_newest_comments.enable and first and first != 'Livere' and first != 'Facebook Comments' and first != 'Giscus' %}
+<div class="card-widget" id="card-newest-comments">
+<div class="item-headline">
+<i class="fas fa-comment-dots">
+</i>
+<span>{{ site | t: 'aside.card_newest_comments.headline' }}</span>
+</div>
+<div class="aside-list">
+<span>{{ site | t: 'aside.card_newest_comments.loading_text' }}</span>
+</div>
+</div>
+{% endif %}

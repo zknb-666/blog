@@ -1,0 +1,51 @@
+{% comment %} Port of layout/includes/header/menu_item.pug {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% if bf.menu %}
+<div class="menus_items">
+{% for item in bf.menu %}
+{% assign label = item[0] %}
+{% assign value = item[1] %}
+{% assign kind = value | bf_kind %}
+<div class="menus_item">
+{% if kind == 'string' %}
+{% assign parts = value | split: '||' %}
+{% assign link = parts[0] | strip %}
+{% assign icon = parts[1] | strip %}
+<a class="site-page" href="{{ link | relative_url }}">
+{% if icon and icon != '' %}<i class="fa-fw {{ icon }}">
+</i>{% endif %}
+<span> {{ label }}</span>
+</a>
+{% else %}
+{% assign gparts = label | split: '||' %}
+{% assign group_label = gparts[0] | strip %}
+{% assign group_icon = gparts[1] | strip %}
+{% assign group_class_raw = gparts[2] | strip %}
+{% assign hide_class = '' %}
+{% if group_class_raw == 'hide' %}{% assign hide_class = 'hide' %}{% endif %}
+<span class="site-page group {{ hide_class }}">
+{% if group_icon and group_icon != '' %}<i class="fa-fw {{ group_icon }}">
+</i>{% endif %}
+<span> {{ group_label }}</span>
+<i class="fas fa-chevron-down">
+</i>
+</span>
+<ul class="menus_item_child">
+{% for child in value %}
+{% assign cparts = child[1] | split: '||' %}
+{% assign clink = cparts[0] | strip %}
+{% assign cicon = cparts[1] | strip %}
+<li>
+<a class="site-page child" href="{{ clink | relative_url }}">
+{% if cicon and cicon != '' %}<i class="fa-fw {{ cicon }}">
+</i>{% endif %}
+<span> {{ child[0] }}</span>
+</a>
+</li>
+{% endfor %}
+</ul>
+{% endif %}
+</div>
+{% endfor %}
+</div>
+{% endif %}

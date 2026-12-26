@@ -1,0 +1,26 @@
+{% comment %} Port of layout/includes/third-party/comments/twikoo.pug {% endcomment %}
+{% assign t = site.data.butterfly.twikoo %}
+<script>
+  (() => {
+    const initTwikoo = () => {
+      twikoo.init(Object.assign({
+        envId: {{ t.envId | bf_json }},
+        region: {{ t.region | bf_json }},
+        onCommentLoaded: () => {
+          btf.loadLightbox(document.querySelectorAll('#twikoo-wrap .OwO-body img'))
+        }
+      }, {{ t.option | bf_json_obj }}, { el: '#twikoo-wrap' }))
+    }
+    const loadTwikoo = async() => {
+      if (typeof twikoo === 'object') initTwikoo()
+      else await btf.getScript({{ site | bf_cdn: 'twikoo', '1.6.44', 'dist/twikoo.all.min.js' | bf_json }}).then(initTwikoo)
+    }
+    {% if include.name == include.first or include.lazy %}
+    {% unless include.lazy %}btf.loadComment(document.getElementById('twikoo-wrap'), loadTwikoo)
+    {% else %}loadTwikoo()
+    {% endunless %}
+    {% else %}
+    window.loadOtherComment = loadTwikoo
+    {% endif %}
+  })()
+</script>

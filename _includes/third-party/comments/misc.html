@@ -1,0 +1,91 @@
+{% comment %} Port of layout/includes/third-party/comments/livere.pug / disqusjs.pug / facebook_comments.pug / remark42.pug / artalk.pug {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% case include.name %}
+{% when 'Livere' %}
+<script>
+  (() => {
+    const initLivere = () => {
+      if (!document.getElementById('lv-container')) return
+      (function(d, s) {
+        const j = d.createElement(s)
+        const e = d.getElementsByTagName(s)[0]
+        j.src = 'https://www.livere.org/livere-widget.js'
+        j.async = true
+        e.parentNode.insertBefore(j, e)
+      })(document, 'script')
+    }
+    {% if include.lazy %}btf.loadComment(document.getElementById('lv-container'), initLivere)
+    {% else %}initLivere()
+    {% endif %}
+  })()
+</script>
+{% when 'Disqusjs' %}
+<script>
+  (() => {
+    const $t = document.querySelector('#disqusjs-wrap')
+    if ($t && typeof DisqusJS === 'function') {
+      window.disqusjsConfig = Object.assign({ shortname: {{ bf.disqusjs.shortname | bf_json }}, siteName: {{ bf.disqusjs.siteName | bf_json }}, api: {{ bf.disqusjs.api | bf_json }}, apikey: {{ bf.disqusjs.apikey | bf_json }}, url: {{ site.url | append: page.url | bf_json }} }, {{ bf.disqusjs.option | bf_json_obj }})
+      new DisqusJS(window.disqusjsConfig)
+    } else {
+      btf.getScript({{ site | bf_cdn: 'disqusjs', '3.0.6', 'dist/disqus.js' | bf_json }}).then(() => {
+        window.disqusjsConfig = Object.assign({ shortname: {{ bf.disqusjs.shortname | bf_json }}, siteName: {{ bf.disqusjs.siteName | bf_json }}, api: {{ bf.disqusjs.api | bf_json }}, apikey: {{ bf.disqusjs.apikey | bf_json }}, url: {{ site.url | append: page.url | bf_json }} }, {{ bf.disqusjs.option | bf_json_obj }})
+        new DisqusJS(window.disqusjsConfig)
+      })
+    }
+  })()
+</script>
+{% when 'Facebook Comments' %}
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/{{ bf.facebook_comments.lang | default: 'zh_CN' }}/sdk.js#xfbml=1&version=v3.3&appId={{ bf.facebook_comments.app_id }}&autoLogAppEvents=1"></script>
+{% when 'Remark42' %}
+<script>
+  (() => {
+    const remark_config = {
+      host: {{ bf.remark42.host | bf_json }},
+      site_id: {{ bf.remark42.site | bf_json }},
+      url: {{ site.url | append: page.url | bf_json }},
+      locale: {{ bf.remark42.locale | bf_json }},
+      theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+    }
+    const changeRemarkTheme = theme => {
+      if (theme === 'dark') window.REMARK42.changeTheme('dark')
+      else window.REMARK42.changeTheme('light')
+    }
+    btf.addGlobalFn('themeChange', changeRemarkTheme, 'remark42')
+    const loadRemark42 = () => {
+      if (window.REMARK42) return
+      const script = document.createElement('script')
+      script.src = '{{ bf.remark42.host }}/web/embed.js'
+      script.async = true
+      document.head.appendChild(script)
+    }
+    {% if include.lazy %}loadRemark42()
+    {% else %}btf.loadComment(document.getElementById('remark42'), loadRemark42)
+    {% endif %}
+  })()
+</script>
+{% when 'Artalk' %}
+<script>
+  (() => {
+    const initArtalk = () => {
+      window.artalk = Artalk.init(Object.assign({ el: '#artalk-wrap', server: {{ bf.artalk.server | bf_json }}, site: {{ bf.artalk.site | bf_json }} }, {{ bf.artalk.option | bf_json_obj }}))
+      if ({{ bf.artalk.visitor | default: false }}) artalk.count = ({ elem: '#ArtalkCount', server: {{ bf.artalk.server | bf_json }}, site: {{ bf.artalk.site | bf_json }} })
+    }
+    const loadArtalk = async() => {
+      if (typeof Artalk === 'function') initArtalk()
+      else {
+        await btf.getCSS({{ site | bf_cdn: 'artalk', '2.9.1', 'dist/Artalk.css' | bf_json }})
+        await btf.getScript({{ site | bf_cdn: 'artalk', '2.9.1', 'dist/Artalk.js' | bf_json }})
+        initArtalk()
+      }
+    }
+    {% if include.name == include.first or include.lazy %}
+    {% unless include.lazy %}btf.loadComment(document.getElementById('artalk-wrap'), loadArtalk)
+    {% else %}loadArtalk()
+    {% endunless %}
+    {% else %}
+    window.loadOtherComment = loadArtalk
+    {% endif %}
+  })()
+</script>
+{% endcase %}

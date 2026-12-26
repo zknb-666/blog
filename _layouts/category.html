@@ -1,0 +1,23 @@
+---
+layout: default
+page_type: category
+---
+{% assign bf = site.data.butterfly %}
+{% if bf.category_ui == 'index' %}
+<div class="recent-posts nc" id="recent-posts">
+<div class="recent-post-items">
+{% for p in page.paginator.posts %}
+{% include post-card.html post=p index=forloop.index0 pt='category' %}
+{% endfor %}
+</div>
+{% include pagination.html %}
+</div>
+{% else %}
+<div id="category">
+<div class="article-sort-title">{{ site | t: 'page.category' }} - {{ page.category }}</div>
+<div class="article-sort">
+{% include article-sort.html posts=page.paginator.posts %}
+</div>
+{% include pagination.html %}
+</div>
+{% endif %}

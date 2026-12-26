@@ -1,0 +1,32 @@
+{% comment %} Port of layout/includes/mixins/article-sort.pug — list item used by archive/tag/category pages {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% for p in include.posts %}
+{% assign y = p.date | date: '%Y' %}
+{% if forloop.first or y != prev_year %}
+<div class="article-sort-item year">{{ y }}</div>
+{% endif %}
+{% assign prev_year = y %}
+{% assign no_cover = false %}
+{% if p.cover == false or bf.cover.archives_enable == false %}{% assign no_cover = true %}{% endif %}
+{% assign no_title = site | t: 'no_title' %}
+{% assign title = p.title | default: no_title %}
+<div class="article-sort-item{% if no_cover %} no-article-cover{% endif %}">
+{% if p.cover and bf.cover.archives_enable %}
+<a class="article-sort-item-img" href="{{ p.url | relative_url }}" title="{{ title }}">
+{% if p.cover_type == 'img' %}
+<img src="{{ p.cover | relative_url }}" alt="{{ title }}" onerror="this.onerror=null;this.src='{{ bf.error_img.post_page | relative_url }}'">
+{% else %}
+<div style="background: {{ p.cover }}"></div>
+{% endif %}
+</a>
+{% endif %}
+<div class="article-sort-item-info">
+<div class="article-sort-item-time">
+<i class="far fa-calendar-alt">
+</i>
+<time class="post-meta-date-created" datetime="{{ p.date | bf_date_xml }}" title="{{ site | t: 'post.created' }} {{ p.date | bf_full_date: site }}">{{ p.date | bf_date: site }}</time>
+</div>
+<a class="article-sort-item-title" href="{{ p.url | relative_url }}" title="{{ title }}">{{ title }}</a>
+</div>
+</div>
+{% endfor %}

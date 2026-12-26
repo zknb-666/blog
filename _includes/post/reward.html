@@ -1,0 +1,22 @@
+{% comment %} Port of layout/includes/post/reward.pug {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% assign donate_text = site | t: 'donate' %}
+<div class="post-reward">
+<div class="reward-button">
+<i class="fas fa-qrcode">
+</i>{{ bf.reward.text | default: donate_text }}
+</div>
+<div class="reward-main">
+<ul class="reward-all">
+{% for item in bf.reward.QR_code %}
+{% if item.link %}{% assign click_to = item.link %}{% else %}{% assign click_to = item.img %}{% endif %}
+<li class="reward-item">
+<a href="{{ click_to | relative_url }}" target="_blank">
+<img class="post-qr-code-img" src="{{ item.img | relative_url }}" alt="{{ item.text }}"/>
+</a>
+<div class="post-qr-code-desc">{{ item.text }}</div>
+</li>
+{% endfor %}
+</ul>
+</div>
+</div>

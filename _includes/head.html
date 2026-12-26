@@ -1,56 +1,349 @@
+{% comment %} Port of layout/includes/head.pug + head/config.pug + head/config_site.pug {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% assign pt = include.pt | default: 'page' %}
+{% assign site_url = site.url | replace: 'http://', '' | replace: 'https://', '' %}
+{% comment %} ---- page title (head.pug) ---- {% endcomment %}
+{% if pt == 'tag' %}
+{% assign page_title = site | t: 'page.tag' | append: ': ' | append: page.tag %}
+{% elsif pt == 'category' %}
+{% assign page_title = site | t: 'page.category' | append: ': ' | append: page.category %}
+{% elsif pt == '404' %}
+{% assign page_title = site | t: 'error404' %}
+{% elsif pt == 'archive' %}
+{% assign page_title = site | bf_archive_title: page %}
+{% else %}
+{% assign page_title = page.title | default: site.title %}
+{% endif %}
+{% if site.subtitle and site.subtitle != '' %}
+{% assign sub_part = ' - ' | append: site.subtitle %}
+{% else %}
+{% assign sub_part = '' %}
+{% endif %}
+{% if pt == 'home' or page_title == nil or page_title == '' %}
+{% assign tab_title = site.title | append: sub_part %}
+{% else %}
+{% assign tab_title = page_title | append: ' | ' | append: site.title %}
+{% endif %}
+{% assign page_author = site.author %}
+{% if site.email and site.email != '' %}{% assign page_author = site.author | append: ',' | append: site.email %}{% endif %}
+{% assign page_copyright = site.copyright | default: site.author %}
+{% comment %} ---- cover for og:image ---- {% endcomment %}
+{% if pt == 'post' and page.cover_type == 'img' %}
+{% assign cover_val = page.cover %}
+{% else %}
+{% assign cover_val = bf.avatar.img %}
+{% endif %}
+{% comment %} ---- absolute URLs ---- {% endcomment %}
+{% if pt == 'home' %}
+{% assign page_path = 'index.html' %}
+{% else %}
+{% assign page_path = page.url | remove: '.html' | append: '' %}
+{% endif %}
+{% assign full_url = site.url | append: '/' | append: page_path | replace: '//2', '/2' | replace: 'http:///', 'http://' %}
+{% assign og_image = site.url | append: cover_val %}
+{% comment %} ---- description (hexo open_graph: description || excerpt || content || config.description) ---- {% endcomment %}
+{% assign desc_src = page.description %}
+{% if desc_src == nil or desc_src == '' %}{% assign desc_src = page.excerpt %}{% endif %}
+{% if (desc_src == nil or desc_src == '') and pt == 'post' %}{% assign desc_src = page.content %}{% endif %}
+{% if desc_src == nil or desc_src == '' %}{% assign desc_src = site.description %}{% endif %}
+{% assign og_desc = desc_src | bf_strip_html | normalize_whitespace | bf_truncate: 150 %}
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-
-  <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
-  <meta name="author" content="leopardpan">
-
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}">
-  <meta name="twitter:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
-  
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="{% if page.title %}{{ page.title | escape }}{% else %}{{ site.title | escape }}{% endif %}">
-  <meta property="og:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
-  
-  <link rel="icon" type="image/png" href="/images/favicon.png" />
-  <link href="/images/favicon.png" rel="shortcut icon" type="image/png">
-  
-  <link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl }}">
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
-  <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ "/feed.xml" | prepend: site.baseurl | prepend: site.url }}">
-    <meta name="google-site-verification" content="1-1ZlHoRvM0T2FqPbW2S-qLgYXN6rsn52kErlMPd_gw" />
-  
-
-<!-- Vercount 统计 -->
-  <script defer src="https://events.vercount.one/js"></script>
-
-<!-- 百度统计 -->
-  {% if site.baidu.id %}
-  <script>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
+<title>{{ tab_title }}</title>
+<meta name="author" content="{{ page_author }}">
+<meta name="copyright" content="{{ page_copyright }}">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#ffffff">
+{% if bf.Open_Graph_meta.enable %}
+<meta property="og:type" content="{% if pt == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:url" content="{{ full_url }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:description" content="{{ og_desc }}">
+<meta property="og:locale" content="{{ site.lang | replace: '-', '_' }}">
+{% if cover_val %}<meta property="og:image" content="{{ og_image }}">{% endif %}
+{% if bf.facebook_comments.user_id %}<meta property="fb:admins" content="{{ bf.facebook_comments.user_id }}">{% endif %}
+{% if bf.facebook_comments.app_id %}<meta property="fb:app_id" content="{{ bf.facebook_comments.app_id }}">{% endif %}
+<meta property="article:author" content="{{ site.author }}">
+{% if site.keywords %}{% for kw in site.keywords %}<meta property="article:tag" content="{{ kw }}">{% endfor %}{% endif %}
+{% if pt == 'post' %}{% for tg in page.tags %}<meta property="article:tag" content="{{ tg }}">{% endfor %}{% endif %}
+<meta name="twitter:card" content="summary">
+{% if cover_val %}<meta name="twitter:image" content="{{ og_image }}">{% endif %}
+{% elsif og_desc and og_desc != '' %}
+<meta name="description" content="{{ og_desc }}">
+{% endif %}
+{% if bf.structured_data.enable %}
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "{{ site.title }}",
+  {% if bf.structured_data.alternate_name %}"alternateName": {{ bf.structured_data.alternate_name | bf_json }},{% endif %}
+  "url": "{{ site.url }}/"
+}</script>
+{% endif %}
+<link rel="shortcut icon" href="{{ bf.favicon | relative_url }}">
+<link rel="canonical" href="{{ full_url }}">
+{% comment %} preconnect (head/preconnect.pug) {% endcomment %}
+{% assign tp = bf.CDN.third_party_provider %}
+{% unless tp == 'local' or tp == false %}<link rel="preconnect" href="//{{ tp }}">
+{% endunless %}
+{% if bf.baidu_analytics %}<link rel="preconnect" href="//hm.baidu.com">{% endif %}
+{% if bf.cloudflare_analytics %}<link rel="preconnect" href="//static.cloudflareinsights.com">{% endif %}
+{% if bf.microsoft_clarity %}<link rel="preconnect" href="//www.clarity.ms">{% endif %}
+{% if bf.busuanzi.site_uv or bf.busuanzi.site_pv or bf.busuanzi.page_pv %}<link rel="preconnect" href="//busuanzi.ibruce.info">{% endif %}
+<link rel="stylesheet" href="{{ site | bf_asset: 'main_css' }}">
+<link rel="stylesheet" href="{{ site | bf_fontawesome }}">
+{% if bf.snackbar.enable %}
+<link rel="stylesheet" href="{{ site | bf_cdn: 'snackbar', '1.1.0', 'dist/snackbar.min.css' }}" media="print" onload="this.media='all'">
+{% endif %}
+{% if bf.lightbox == 'fancybox' %}
+<link rel="stylesheet" href="{{ site | bf_cdn: '@fancyapps/ui', '5.0.36', 'dist/fancybox/fancybox.css' }}" media="print" onload="this.media='all'">
+{% endif %}
+{% comment %} ---- inject_head_js (scripts/helpers/inject_head_js.js) ---- {% endcomment %}
+<script>
+    (() => {
+      const saveToLocal = {
+        set: (key, value, ttl) => {
+          try {
+            const data = { value }
+            if (ttl != null) {
+              data.expiry = Date.now() + ttl * 86400000
+            }
+            localStorage.setItem(key, JSON.stringify(data))
+          } catch (e) {
+            console.error(e)
+          }
+        },
+        get: key => {
+          const itemStr = localStorage.getItem(key)
+          if (!itemStr) return
+          try {
+            const data = JSON.parse(itemStr)
+            if (data.expiry && Date.now() > data.expiry) {
+              localStorage.removeItem(key)
+              return
+            }
+            return data.value
+          } catch {
+            localStorage.removeItem(key)
+          }
+        }
+      }
+      const scriptCache = new Map()
+      const cssCache = new Map()
+      window.btf = {
+        saveToLocal,
+        getScript: (url, attr = {}) => {
+          if (scriptCache.has(url)) {
+            return scriptCache.get(url)
+          }
+          const promise = new Promise((resolve, reject) => {
+            const script = document.createElement('script')
+            script.src = url
+            script.async = true
+            for (const key in attr) {
+              script.setAttribute(key, attr[key])
+            }
+            script.onload = resolve
+            script.onerror = reject
+            document.head.appendChild(script)
+          })
+          scriptCache.set(url, promise)
+          return promise
+        },
+        getCSS: (url, id) => {
+          if (cssCache.has(url)) {
+            return cssCache.get(url)
+          }
+          const promise = new Promise((resolve, reject) => {
+            const link = document.createElement('link')
+            link.rel = 'stylesheet'
+            link.href = url
+            if (id) {
+              link.id = id
+            }
+            link.onload = resolve
+            link.onerror = reject
+            document.head.appendChild(link)
+          })
+          cssCache.set(url, promise)
+          return promise
+        },
+        addGlobalFn: (key, fn, name = false, parent = window) => {
+          {% unless bf.pjax.enable %}if (!false && key.startsWith('pjax')) return
+          {% endunless %}const globalFn = parent.globalFn || {}
+          globalFn[key] = globalFn[key] || {}
+          globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+          parent.globalFn = globalFn
+        }
+      }
+      {% if bf.darkmode.enable %}
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', '#ffffff')
+        }
+      }
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+      const theme = saveToLocal.get('theme')
+      {% assign acm = bf.darkmode.autoChangeMode %}
+      {% if acm == 1 %}
+      const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+      const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+      if (theme === undefined) {
+        if (mediaQueryLight.matches) activateLightMode()
+        else if (mediaQueryDark.matches) activateDarkMode()
+        else {
+          const hour = new Date().getHours()
+          const start = {{ bf.darkmode.start | default: 6 }}
+          const end = {{ bf.darkmode.end | default: 18 }}
+          const isNight = start < end ? hour < start || hour >= end : hour >= start || hour < end
+          isNight ? activateDarkMode() : activateLightMode()
+        }
+        mediaQueryDark.addEventListener('change', e => {
+          if (saveToLocal.get('theme') === undefined) {
+            e.matches ? activateDarkMode() : activateLightMode()
+          }
+        })
+      } else {
+        theme === 'light' ? activateLightMode() : activateDarkMode()
+      }
+      {% elsif acm == 2 %}
+      const hour = new Date().getHours()
+      const start = {{ bf.darkmode.start | default: 6 }}
+      const end = {{ bf.darkmode.end | default: 18 }}
+      const isNight = start < end ? hour < start || hour >= end : hour >= start || hour < end
+      if (theme === undefined) isNight ? activateDarkMode() : activateLightMode()
+      else theme === 'light' ? activateLightMode() : activateDarkMode()
+      {% else %}
+      theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+      {% endif %}
+      {% endif %}
+      {% if bf.aside.enable and bf.aside.button %}
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+      {% endif %}
+      const detectApple = () => {
+        if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+          document.documentElement.classList.add('apple')
+        }
+      }
+      detectApple()
+    })()
+</script>
+{% comment %} ---- analytics (head/analytics.pug) ---- {% endcomment %}
+{% if bf.baidu_analytics %}
+<script>
     var _hmt = _hmt || [];
     (function() {
       var hm = document.createElement("script");
-      hm.src = "https://hm.baidu.com/hm.js?{{site.baidu.id}}";
-      var s = document.getElementsByTagName("script")[0]; 
+      hm.src = "https://hm.baidu.com/hm.js?{{ bf.baidu_analytics }}";
+      var s = document.getElementsByTagName("script")[0];
       s.parentNode.insertBefore(hm, s);
     })();
-  </script>
-  {% endif %}
-
-<!-- google 统计 -->
-  {% if site.ga.id %}
-  <script>
-      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-          (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-          m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-      })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-      ga('create', '{{site.ga.id}}', '{{site.ga.host}}');
-      ga('send', 'pageview');
-  </script>
-  {% endif %}
-
+</script>
+{% endif %}
+{% if bf.google_analytics %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ bf.google_analytics }}"></script>
+<script>
+    window.dataLayer = window.dataLayer || []
+    function gtag(){dataLayer.push(arguments)}
+    gtag('js', new Date())
+    gtag('config', '{{ bf.google_analytics }}')
+</script>
+{% endif %}
+{% if bf.cloudflare_analytics %}
+<script defer data-pjax src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "{{ bf.cloudflare_analytics }}"}'></script>
+{% endif %}
+{% if bf.microsoft_clarity %}
+<script>
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "{{ bf.microsoft_clarity }}");
+</script>
+{% endif %}
+{% if bf.blog_title_font.font_link %}
+<link rel="stylesheet" href="{{ bf.blog_title_font.font_link }}" media="print" onload="this.media='all'">
+{% endif %}
+{% for item in bf.inject.head %}
+{{ item }}
+{% endfor %}
+{% comment %} ---- GLOBAL_CONFIG (head/config.pug) ---- {% endcomment %}
+<script>const GLOBAL_CONFIG = {
+  root: '{{ "/" | relative_url }}',
+  algolia: undefined,
+  localSearch: {% if bf.search.use == 'local_search' %}{"path":{{ bf.search.local_search.CDN | default: "/search.xml" | bf_json }},"preload":{{ bf.search.local_search.preload }},"top_n_per_article":{{ bf.search.local_search.top_n_per_article }},"unescape":{{ bf.search.local_search.unescape }},"pagination":{"enable":{{ bf.search.local_search.pagination.enable }},"hitsPerPage":{{ bf.search.local_search.pagination.hitsPerPage }}},"languages":{"hits_empty":{{ site | t: 'search.local_search.hits_empty' | bf_json }},"hits_stats":{{ site | t: 'search.local_search.hits_stats' | bf_json }}}}{% else %}undefined{% endif %},
+  translate: {% if bf.translate.enable %}{"defaultEncoding":{{ bf.translate.defaultEncoding }},"translateDelay":{{ bf.translate.translateDelay }},"msgToTraditionalChinese":{{ bf.translate.msgToTraditionalChinese | bf_json }},"msgToSimplifiedChinese":{{ bf.translate.msgToSimplifiedChinese | bf_json }}}{% else %}undefined{% endif %},
+  highlight: {"plugin":"highlight.js","highlightCopy":{{ bf.code_blocks.copy }},"highlightLang":{{ bf.code_blocks.language }},"highlightHeightLimit":{{ bf.code_blocks.height_limit | bf_json }},"highlightFullpage":{{ bf.code_blocks.fullpage }},"highlightMacStyle":{{ bf.code_blocks.macStyle }}},
+  copy: {
+    success: {{ site | t: 'copy.success' | bf_json }},
+    error: {{ site | t: 'copy.error' | bf_json }},
+    noSupport: {{ site | t: 'copy.noSupport' | bf_json }}
+  },
+  relativeDate: {
+    homepage: {% if bf.post_meta.page.date_format == 'relative' %}true{% else %}false{% endif %},
+    post: {% if bf.post_meta.post.date_format == 'relative' %}true{% else %}false{% endif %}
+  },
+  runtime: {% if bf.aside.card_webinfo.runtime_date %}{{ site | t: 'aside.card_webinfo.runtime.unit' | bf_json }}{% else %}''{% endif %},
+  dateSuffix: {
+    just: {{ site | t: 'date_suffix.just' | bf_json }},
+    min: {{ site | t: 'date_suffix.min' | bf_json }},
+    hour: {{ site | t: 'date_suffix.hour' | bf_json }},
+    day: {{ site | t: 'date_suffix.day' | bf_json }},
+    month: {{ site | t: 'date_suffix.month' | bf_json }}
+  },
+  copyright: {% if bf.copy.enable and bf.copy.copyright.enable %}{"limitCount":{{ bf.copy.copyright.limit_count }},"languages":{"author":{{ site | t: 'copy_copyright.author' | append: ': ' | append: site.author | bf_json }},"link":{{ site | t: 'copy_copyright.link' | append: ': ' | bf_json }},"source":{{ site | t: 'copy_copyright.source' | append: ': ' | append: site.title | bf_json }},"info":{{ site | t: 'copy_copyright.info' | bf_json }}}}{% else %}undefined{% endif %},
+  lightbox: {% if bf.lightbox %}'{{ bf.lightbox }}'{% else %}null{% endif %},
+  Snackbar: {% if bf.snackbar.enable %}{"chs_to_cht":{{ site | t: 'Snackbar.chs_to_cht' | bf_json }},"cht_to_chs":{{ site | t: 'Snackbar.cht_to_chs' | bf_json }},"day_to_night":{{ site | t: 'Snackbar.day_to_night' | bf_json }},"night_to_day":{{ site | t: 'Snackbar.night_to_day' | bf_json }},"bgLight":{{ bf.snackbar.bg_light | bf_json }},"bgDark":{{ bf.snackbar.bg_dark | bf_json }},"position":{{ bf.snackbar.position | bf_json }}}{% else %}undefined{% endif %},
+  infinitegrid: {
+    js: {{ site | bf_cdn: '@egjs/infinitegrid', '4.13.1', 'dist/infinitegrid.min.js' | bf_json }},
+    buttonText: {{ site | t: 'load_more' | bf_json }},
+    errorText: {{ site | t: 'gallery_error' | bf_json }}
+  },
+  isPhotoFigcaption: {{ bf.photofigcaption }},
+  islazyloadPlugin: {% if bf.lazyload.enable and bf.lazyload.native == false %}true{% else %}false{% endif %},
+  isAnchor: {{ bf.anchor.auto_update | default: false }},
+  percent: {
+    toc: {{ bf.toc.scroll_percent | default: false }},
+    rightside: {{ bf.rightside_scroll_percent | default: false }},
+  },
+  autoDarkmode: {% if bf.darkmode.enable == false and bf.darkmode.autoChangeMode == 1 %}true{% else %}false{% endif %}
+}</script>
+{% comment %} ---- GLOBAL_CONFIG_SITE (head/config_site.pug) ---- {% endcomment %}
+{% if bf.code_blocks.shrink == 'none' %}
+{% assign shrink = 'undefined' %}
+{% elsif page.highlight_shrink != nil %}
+{% assign shrink = page.highlight_shrink %}
+{% else %}
+{% assign shrink = bf.code_blocks.shrink %}
+{% endif %}
+{% assign toc_enable = false %}
+{% if bf.aside.enable and page.aside != false %}
+{% if pt == 'post' %}{% assign toc_enable = bf.toc.post %}{% elsif pt == 'page' %}{% assign toc_enable = bf.toc.page %}{% endif %}
+{% if page.toc != nil %}{% assign toc_enable = page.toc %}{% endif %}
+{% endif %}
+{% if toc_enable and page.content %}
+{% assign has_toc = page.content | bf_has_toc? %}
+{% else %}{% assign has_toc = false %}{% endif %}
+<script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: {{ page_title | default: site.title | bf_json }},
+  isHighlightShrink: {{ shrink }},
+  isToc: {% if has_toc %}true{% else %}false{% endif %},
+  pageType: '{% if page.type == 'shuoshuo' %}shuoshuo{% else %}{{ pt }}{% endif %}'
+}</script>
+<meta name="generator" content="Jekyll {{ site | bf_jekyll_version }}">
 </head>

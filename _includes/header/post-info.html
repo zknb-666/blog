@@ -1,0 +1,103 @@
+{% comment %} Port of layout/includes/header/post-info.pug (busuanzi/评论计数分支已按配置保留) {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% assign pm = bf.post_meta.post %}
+{% assign upd = page.updated | default: page.date %}
+<div id="post-info">
+{% assign no_title = site | t: 'no_title' %}
+<h1 class="post-title">{{ page.title | default: no_title }}</h1>
+{% if bf.post_edit.enable %}
+<a class="post-edit-link" href="{{ bf.post_edit.url }}{{ page.path }}" title="{{ site | t: 'post.edit' }}" target="_blank">
+<i class="fas fa-pencil-alt"></i>
+</a>
+{% endif %}
+<div id="post-meta">
+<div class="meta-firstline">
+{% if pm.date_type %}
+<span class="post-meta-date">
+{% if pm.date_type == 'both' %}
+<i class="far fa-calendar-alt fa-fw post-meta-icon">
+</i>
+<span class="post-meta-label">{{ site | t: 'post.created' }}</span>
+<time class="post-meta-date-created" datetime="{{ page.date | bf_date_xml }}" title="{{ site | t: 'post.created' }} {{ page.date | bf_full_date: site }}">{{ page.date | bf_date: site }}</time>
+<span class="post-meta-separator">|</span>
+<i class="fas fa-history fa-fw post-meta-icon">
+</i>
+<span class="post-meta-label">{{ site | t: 'post.updated' }}</span>
+<time class="post-meta-date-updated" datetime="{{ upd | bf_date_xml }}" title="{{ site | t: 'post.updated' }} {{ upd | bf_full_date: site }}">{{ upd | bf_date: site }}</time>
+{% else %}
+{% if pm.date_type == 'updated' %}
+{% assign d_icon = 'fas fa-history' %}
+{% assign d_title = 'post.updated' %}
+{% assign d_time = upd %}
+{% else %}
+{% assign d_icon = 'far fa-calendar-alt' %}
+{% assign d_title = 'post.created' %}
+{% assign d_time = page.date %}
+{% endif %}
+<i class="fa-fw post-meta-icon {{ d_icon }}">
+</i>
+<span class="post-meta-label">{{ site | t: d_title }}</span>
+<time datetime="{{ d_time | bf_date_xml }}" title="{{ site | t: d_title }} {{ d_time | bf_full_date: site }}">{{ d_time | bf_date: site }}</time>
+{% endif %}
+</span>
+{% endif %}
+{% if pm.categories and page.categories.size > 0 %}
+<span class="post-meta-categories">
+{% if pm.date_type %}<span class="post-meta-separator">|</span>{% endif %}
+{% for c in page.categories %}
+<i class="fas fa-inbox fa-fw post-meta-icon">
+</i>
+<a href="{{ site | bf_cat_url: page.categories | slice: 0, forloop.index }}" class="post-meta-categories">{{ c }}</a>
+{% unless forloop.last %}<i class="fas fa-angle-right post-meta-separator">
+</i>{% endunless %}
+{% endfor %}
+</span>
+{% endif %}
+</div>
+<div class="meta-secondline">
+{% assign wc = bf.wordcount %}
+{% if wc.enable and (wc.post_wordcount or wc.min2read) %}
+<span class="post-meta-separator">|</span>
+<span class="post-meta-wordcount">
+{% if wc.post_wordcount %}
+<i class="far fa-file-word fa-fw post-meta-icon">
+</i>
+<span class="post-meta-label">{{ site | t: 'post.wordcount' }}:</span>
+<span class="word-count">{{ page.content | bf_wordcount }}</span>
+{% if wc.min2read %}<span class="post-meta-separator">|</span>{% endif %}
+{% endif %}
+{% if wc.min2read %}
+<i class="far fa-clock fa-fw post-meta-icon">
+</i>
+<span class="post-meta-label">{{ site | t: 'post.min2read' }}:</span>
+<span>{{ page.content | bf_min2read }} {{ site | t: 'post.min2read_unit' }}</span>
+{% endif %}
+</span>
+{% endif %}
+{% if bf.busuanzi.page_pv %}
+<span class="post-meta-separator">|</span>
+<span class="post-meta-pv-cv">
+<i class="far fa-eye fa-fw post-meta-icon">
+</i>
+<span class="post-meta-label">{{ site | t: 'post.page_pv' }}:</span>
+<span id="busuanzi_value_page_pv">
+<i class="fa-solid fa-spinner fa-spin">
+</i>
+</span>
+</span>
+{% endif %}
+{% if bf.umami_analytics.enable and bf.umami_analytics.UV_PV.page_pv %}
+<span class="post-meta-separator">|</span>
+<span>
+<i class="far fa-eye fa-fw post-meta-icon">
+</i>
+<span class="post-meta-label">{{ site | t: 'post.page_pv' }}:</span>
+<span id="umamiPV" data-path="{{ page.url | relative_url }}">
+<i class="fa-solid fa-spinner fa-spin">
+</i>
+</span>
+</span>
+{% endif %}
+</div>
+</div>
+</div>

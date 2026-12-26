@@ -1,0 +1,12 @@
+{% comment %} Port of layout/includes/header/social.pug {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% for item in bf.social %}
+{% assign parts = item[1] | split: '||' %}
+{% assign link = parts[0] | strip %}
+{% assign title = parts[1] | strip %}
+{% assign color = parts[2] | strip | remove: '"' | remove: "'" %}
+<a class="social-icon" href="{{ link }}" target="_blank" title="{{ title }}">
+<i class="{{ item[0] }}"{% if color and color != '' %} style="color: {{ color }};"{% endif %}>
+</i>
+</a>
+{% endfor %}

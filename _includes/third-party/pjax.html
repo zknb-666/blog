@@ -1,0 +1,66 @@
+{% comment %} Port of layout/includes/third-party/pjax.pug {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% assign exclude = 'a:not([target="_blank"]):not([data-fancybox])' %}
+{% for val in bf.pjax.exclude %}
+{% assign exclude = exclude | append: ':not([href="' | append: val | append: '"])' %}
+{% endfor %}
+{% assign sel = '["head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]' %}
+{% assign use = bf.comments.use %}
+{% if use contains 'Livere' or use contains 'Utterances' or use contains 'Giscus' %}
+{% if bf.Open_Graph_meta.enable %}
+{% assign sel = '["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]' %}
+{% else %}
+{% assign sel = '["meta[name=\"description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]' %}
+{% endif %}
+{% endif %}
+<script src="{{ site | bf_cdn: 'pjax', '0.2.8', 'pjax.min.js' }}" defer></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const pjaxSelectors = {{ sel }}
+    window.pjax = new Pjax({
+      elements: '{{ exclude }}',
+      selectors: pjaxSelectors,
+      cacheBust: false,
+      analytics: {% if bf.google_analytics %}true{% else %}false{% endif %},
+      scrollRestoration: false
+    })
+    const triggerPjaxFn = (val) => {
+      if (!val) return
+      Object.values(val).forEach(fn => {
+        try {
+          fn()
+        } catch (err) {
+          console.debug('Pjax callback failed:', err)
+        }
+      })
+    }
+    document.addEventListener('pjax:send', () => {
+      btf.removeGlobalFnEvent('pjaxSendOnce')
+      btf.removeGlobalFnEvent('themeChange')
+      const $bodyClassList = document.body.classList
+      if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+      triggerPjaxFn(window.globalFn.pjaxSend)
+    })
+    document.addEventListener('pjax:complete', () => {
+      btf.removeGlobalFnEvent('pjaxCompleteOnce')
+      document.querySelectorAll('script[data-pjax]').forEach(item => {
+        if (!item.parentNode) return
+        const newScript = document.createElement('script')
+        const content = item.text || item.textContent || ''
+        Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+        newScript.appendChild(document.createTextNode(content))
+        item.parentNode.replaceChild(newScript, item)
+      })
+      triggerPjaxFn(window.globalFn.pjaxComplete)
+    })
+    document.addEventListener('pjax:error', e => {
+      const responseURL = e.request && e.request.responseURL
+      if (e.request && e.request.status === 404) {
+        {% if bf.error_404.enable %}pjax.loadUrl('{{ '/404.html' | relative_url }}')
+        {% else %}responseURL && (window.location.href = responseURL){% endif %}
+      } else if (responseURL) {
+        window.location.href = responseURL
+      }
+    })
+  })
+</script>

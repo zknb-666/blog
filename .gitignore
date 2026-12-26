@@ -1,2 +1,18 @@
-Gemfile.lock
-_site/
+# Jekyll build output
+_site
+.sass-cache
+.jekyll-cache
+.jekyll-metadata
+
+# Ruby
+vendor
+.bundle
+
+# Test tooling
+tests/node_modules/
+tests/report/
+
+# Local IDE / agent settings
+.arts/
+.security/
+.codeartsdoer

@@ -1,11 +1,76 @@
-<hr class="post-list__divider " />
-
-<nav class="pagination" role="navigation">
-    {% if paginator.previous_page %}
-        <a class="newer-posts pagination__newer btn btn-small btn-tertiary" href="{{ paginator.previous_page_path }}">&larr; 最近</a>
-    {% endif %}
-    <span class="pagination__page-number">{{ paginator.page }} / {{ paginator.total_pages }}</span>
-    {% if paginator.next_page %}
-        <a class="older-posts pagination__older btn btn-small btn-tertiary" href="{{ paginator.next_page_path }}">更早 &rarr;</a>
-    {% endif %}
+{% comment %} Port of layout/includes/pagination.pug {% endcomment %}
+{% if include.mode == 'post' %}
+{% assign bf = site.data.butterfly %}
+{% if bf.post_pagination %}
+{% if bf.post_pagination == 2 %}
+{% assign p_prev = page.next %}
+{% assign p_next = page.prev %}
+{% else %}
+{% assign p_prev = page.prev %}
+{% assign p_next = page.next %}
+{% endif %}
+{% if p_prev or p_next %}
+<nav class="pagination-post" id="pagination">
+{% if p_prev %}
+{% assign d = p_prev %}
+{% assign desc = d | bf_post_desc: site %}
+{% assign klass = '' %}
+{% unless p_next %}{% assign klass = 'full-width' %}{% endunless %}
+{% unless desc %}{% assign klass = klass | append: ' no-desc' %}{% endunless %}
+<a class="pagination-related {{ klass | strip }}" href="{{ d.url | relative_url }}" title="{{ d.title }}">
+{% if d.cover_type == 'img' %}
+<img class="cover" src="{{ d.cover | relative_url }}" onerror="onerror=null;src='{{ bf.error_img.post_page | relative_url }}'" alt="cover of previous post">
+{% else %}
+<div class="cover" style="background: {{ d.cover | default: 'var(--default-bg-color)' }}"></div>
+{% endif %}
+<div class="info">
+<div class="info-1">
+<div class="info-item-1">{{ site | t: 'pagination.prev' }}</div>
+<div class="info-item-2">{{ d.title }}</div>
+</div>
+{% if desc %}
+<div class="info-2">
+<div class="info-item-1">{{ desc }}</div>
+</div>
+{% endif %}
+</div>
+</a>
+{% endif %}
+{% if p_next %}
+{% assign d = p_next %}
+{% assign desc = d | bf_post_desc: site %}
+{% assign klass = '' %}
+{% unless p_prev %}{% assign klass = 'full-width' %}{% endunless %}
+{% unless desc %}{% assign klass = klass | append: ' no-desc' %}{% endunless %}
+<a class="pagination-related {{ klass | strip }}" href="{{ d.url | relative_url }}" title="{{ d.title }}">
+{% if d.cover_type == 'img' %}
+<img class="cover" src="{{ d.cover | relative_url }}" onerror="onerror=null;src='{{ bf.error_img.post_page | relative_url }}'" alt="cover of next post">
+{% else %}
+<div class="cover" style="background: {{ d.cover | default: 'var(--default-bg-color)' }}"></div>
+{% endif %}
+<div class="info text-right">
+<div class="info-1">
+<div class="info-item-1">{{ site | t: 'pagination.next' }}</div>
+<div class="info-item-2">{{ d.title }}</div>
+</div>
+{% if desc %}
+<div class="info-2">
+<div class="info-item-1">{{ desc }}</div>
+</div>
+{% endif %}
+</div>
+</a>
+{% endif %}
 </nav>
+{% endif %}
+{% endif %}
+{% else %}
+{% comment %} list pagination: HTML pre-rendered by the generator (Hexo paginator) {% endcomment %}
+{% if page.paginator and page.paginator.total > 1 %}
+<nav id="pagination">
+<div class="pagination">
+{{ page.paginator.html }}
+</div>
+</nav>
+{% endif %}
+{% endif %}

@@ -1,0 +1,16 @@
+---
+layout: default
+page_type: home
+---
+{% assign bf = site.data.butterfly %}
+{% assign posts = page.paginator.posts | default: site.posts %}
+{% assign masonry = '' %}
+{% if bf.index_layout == 6 or bf.index_layout == 7 %}{% assign masonry = 'masonry' %}{% endif %}
+<div class="recent-posts nc {{ masonry }}" id="recent-posts">
+<div class="recent-post-items">
+{% for p in posts %}
+{% include post-card.html post=p index=forloop.index0 pt='home' %}
+{% endfor %}
+</div>
+{% include pagination.html pt='home' %}
+</div>

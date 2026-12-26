@@ -1,0 +1,12 @@
+---
+layout: default
+page_type: archive
+---
+{% assign posts = page.paginator.posts %}
+<div id="archive">
+<div class="article-sort-title">{{ site | t: 'page.articles' }} - {{ page.paginator.total_posts }}</div>
+<div class="article-sort">
+{% include article-sort.html posts=posts %}
+</div>
+{% include pagination.html %}
+</div>

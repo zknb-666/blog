@@ -1,0 +1,107 @@
+{% comment %} Port of layout/includes/third-party/math/index.pug (+ mathjax / katex / mermaid / chartjs) {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% assign pt = include.pt | default: page.layout %}
+{% if bf.math.use == 'mathjax' and (bf.math.per_page and pt == 'post' or pt == 'page' or page.mathjax) %}
+<script>
+  (() => {
+    const changeScriptToMath = article => {
+      article.querySelectorAll('script[type^="math/tex"]').forEach(el => {
+        const display = /mode=display/.test(el.type)
+        const node = document.createElement(display ? 'div' : 'span')
+        node.textContent = display ? `$$${el.textContent}$$` : `$${el.textContent}$`
+        el.parentNode.replaceChild(node, el)
+      })
+    }
+    const loadMathjax = () => {
+      const article = document.getElementById('article-container')
+      if (!article || article.querySelector('.hbe-container')) return
+      changeScriptToMath(article)
+      if (!window.MathJax) {
+        window.MathJax = {
+          loader: { load: ['[tex]/mhchem', 'ui/lazy'], paths: {
+            'mathjax-newcm': '[mathjax]/../@mathjax/mathjax-newcm-font',
+            'mathjax-mhchem-extension': '[mathjax]/../@mathjax/mathjax-mhchem-font-extension'
+          } },
+          output: { font: 'mathjax-newcm' },
+          tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], tags: {{ bf.math.mathjax.tags | bf_json }}, packages: { '[+]': ['mhchem'] } },
+          chtml: { scale: 1.1 },
+          options: { lazyMargin: '200px', enableMenu: {{ bf.math.mathjax.enableMenu | default: true }}, menuOptions: { settings: { enrich: false } } }
+        }
+        const script = document.createElement('script')
+        script.src = {{ site | bf_cdn: 'mathjax', '4.0.0', 'es5/tex-chtml.js' | bf_json }}
+        script.id = 'MathJax-script'
+        script.async = true
+        document.head.appendChild(script)
+      } else {
+        MathJax.typesetClear()
+        MathJax.typesetPromise([article])
+      }
+    }
+    btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+    if (window.pjax) loadMathjax()
+    else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loadMathjax)
+    else loadMathjax()
+  })()
+</script>
+{% elsif bf.math.use == 'katex' and (bf.math.per_page and pt == 'post' or pt == 'page' or page.katex) %}
+<script>
+  (async () => {
+    const showKatex = () => {
+      document.querySelectorAll('#article-container .katex').forEach(el => el.classList.add('katex-show'))
+    }
+    if (!window.katex_js_css) {
+      window.katex_js_css = true
+      try {
+        await btf.getCSS({{ site | bf_cdn: 'katex', '0.16.11', 'dist/katex.min.css' | bf_json }})
+        {% unless bf.math.katex.copy_tex %}await btf.getScript({{ site | bf_cdn: 'katex', '0.16.11', 'dist/contrib/copy-tex.min.js' | bf_json }})
+        {% endunless %}
+      } catch (e) {
+        console.error('[katex] failed to load assets, showing formulas anyway:', e)
+      }
+    }
+    showKatex()
+    btf.addGlobalFn('encrypt', showKatex, 'katex')
+  })()
+</script>
+{% endif %}
+{% if bf.mermaid.enable %}
+<script>
+  (() => {
+    const initMermaid = () => {
+      const mermaidElements = document.querySelectorAll('#article-container .mermaid-wrapper code.mermaid, #article-container pre.mermaid-wrapper code')
+      if (mermaidElements.length === 0) return
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+      const theme = isDark ? {{ bf.mermaid.theme.dark | bf_json }} : {{ bf.mermaid.theme.light | bf_json }}
+      if (typeof mermaid === 'object') {
+        mermaid.initialize({ startOnLoad: false, theme, securityLevel: 'loose' })
+        mermaid.run({ nodes: mermaidElements })
+      } else {
+        btf.getScript({{ site | bf_cdn: 'mermaid', '11.4.1', 'dist/mermaid.min.js' | bf_json }}).then(() => {
+          mermaid.initialize({ startOnLoad: false, theme, securityLevel: 'loose' })
+          mermaid.run({ nodes: mermaidElements })
+        })
+      }
+    }
+    btf.addGlobalFn('initMermaid', initMermaid, 'mermaid')
+    initMermaid()
+  })()
+</script>
+{% endif %}
+{% if bf.chartjs.enable %}
+<script>
+  (() => {
+    const loadChartJS = async() => {
+      if (typeof Chart === 'function') initChartJS()
+      else await btf.getScript({{ site | bf_cdn: 'chart.js', '4.4.1', 'dist/chart.umd.min.js' | bf_json }}).then(initChartJS)
+    }
+    const initChartJS = () => {
+      document.querySelectorAll('#article-container .chartjs-container').forEach(el => {
+        const canvas = el.querySelector('canvas')
+        const raw = el.getAttribute('data-chartjs') || el.textContent.trim()
+        try { new Chart(canvas, JSON.parse(raw)) } catch (e) { console.error(e) }
+      })
+    }
+    loadChartJS()
+  })()
+</script>
+{% endif %}

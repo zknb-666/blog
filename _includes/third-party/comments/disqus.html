@@ -1,0 +1,33 @@
+{% comment %} Port of layout/includes/third-party/comments/disqus.pug {% endcomment %}
+{% assign d = site.data.butterfly.disqus %}
+<script>
+  (() => {
+    const disqusReset = conf => {
+      window.DISQUS && window.DISQUS.reset({ reload: true, config: conf })
+    }
+    const loadDisqus = (el, path) => {
+      window.disqus_identifier = {{ page.url | relative_url | bf_json }}
+      window.disqus_url = {{ site.url | append: page.url | bf_json }}
+      const disqus_config = function () {
+        this.page.url = disqus_url
+        this.page.identifier = disqus_identifier
+        this.page.title = {{ page.title | bf_json }}
+      }
+      if (window.DISQUS) disqusReset(disqus_config)
+      else {
+        const script = document.createElement('script')
+        script.src = 'https://{{ d.shortname }}.disqus.com/embed.js'
+        script.setAttribute('data-timestamp', +new Date())
+        document.head.appendChild(script)
+      }
+      btf.addGlobalFn('themeChange', () => disqusReset(disqus_config), 'disqus')
+    }
+    {% if include.name == include.first or include.lazy %}
+    {% unless include.lazy %}btf.loadComment(document.getElementById('disqus_thread'), loadDisqus)
+    {% else %}loadDisqus()
+    {% endunless %}
+    {% else %}
+    window.loadOtherComment = loadDisqus
+    {% endif %}
+  })()
+</script>

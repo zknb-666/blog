@@ -1,0 +1,38 @@
+{% assign bf = site.data.butterfly %}
+{% if bf.aside.card_recent_post.enable %}
+{% assign limit_n = bf.aside.card_recent_post.limit %}
+{% if limit_n == 0 %}{% assign limit_n = site.posts.size %}{% endif %}
+{% if limit_n == nil or limit_n == '' %}{% assign limit_n = 5 %}{% endif %}
+{% assign sorted = site.posts | sort: 'date' | reverse %}
+<div class="card-widget card-recent-post">
+<div class="item-headline">
+<i class="fas fa-history">
+</i>
+<span>{{ site | t: 'aside.card_recent_post' }}</span>
+</div>
+<div class="aside-list">
+{% for p in sorted limit: limit_n %}
+{% assign no_title = site | t: 'no_title' %}
+{% assign title = p.title | default: no_title %}
+{% assign no_cover = false %}
+{% if p.cover == false or bf.cover.aside_enable == false %}{% assign no_cover = true %}{% endif %}
+{% if bf.aside.card_recent_post.sort == 'updated' %}{% assign d = p.updated | default: p.date %}{% assign dl = 'post.updated' %}{% else %}{% assign d = p.date %}{% assign dl = 'post.created' %}{% endif %}
+<div class="aside-list-item{% if no_cover %} no-cover{% endif %}">
+{% if p.cover and bf.cover.aside_enable %}
+<a class="thumbnail" href="{{ p.url | relative_url }}" title="{{ title }}">
+{% if p.cover_type == 'img' %}
+<img src="{{ p.cover | relative_url }}" onerror="this.onerror=null;this.src='{{ bf.error_img.post_page | relative_url }}'" alt="{{ title }}"/>
+{% else %}
+<div style="background: {{ p.cover }}"></div>
+{% endif %}
+</a>
+{% endif %}
+<div class="content">
+<a class="title" href="{{ p.url | relative_url }}" title="{{ title }}">{{ title }}</a>
+<time datetime="{{ d | bf_date_xml }}" title="{{ site | t: dl }} {{ d | bf_full_date: site }}">{{ d | bf_date: site }}</time>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+{% endif %}

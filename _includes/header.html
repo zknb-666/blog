@@ -1,0 +1,108 @@
+{% comment %} Port of layout/includes/header/index.pug + nav.pug {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% assign pt = include.pt | default: 'page' %}
+{% comment %} top_img resolution (header/index.pug lines 1-23) {% endcomment %}
+{% assign top_img = nil %}
+{% if bf.disable_top_img != true and page.top_img != false %}
+{% if pt == 'post' %}
+{% assign top_img = page.top_img | default: page.cover | default: bf.default_top_img %}
+{% if page.top_img %}{% assign top_img = page.top_img %}{% elsif page.cover %}{% assign top_img = page.cover %}{% else %}{% assign top_img = bf.default_top_img %}{% endif %}
+{% elsif pt == 'page' %}
+{% assign top_img = page.top_img | default: bf.default_top_img %}
+{% elsif pt == 'tag' %}
+{% assign top_img = bf.tag_img %}
+{% if bf.tag_per_img and bf.tag_per_img[page.tag] %}{% assign top_img = bf.tag_per_img[page.tag] %}{% endif %}
+{% if top_img == false %}{% assign top_img = false %}{% else %}{% assign top_img = top_img | default: bf.default_top_img %}{% endif %}
+{% elsif pt == 'category' %}
+{% assign top_img = bf.category_img %}
+{% if bf.category_per_img and bf.category_per_img[page.category] %}{% assign top_img = bf.category_per_img[page.category] %}{% endif %}
+{% if top_img == false %}{% assign top_img = false %}{% else %}{% assign top_img = top_img | default: bf.default_top_img %}{% endif %}
+{% elsif pt == 'home' %}
+{% assign top_img = bf.index_img %}
+{% if top_img == false %}{% assign top_img = false %}{% else %}{% assign top_img = top_img | default: bf.default_top_img %}{% endif %}
+{% elsif pt == 'archive' %}
+{% assign top_img = bf.archive_img %}
+{% if top_img == false %}{% assign top_img = false %}{% else %}{% assign top_img = top_img | default: bf.default_top_img %}{% endif %}
+{% else %}
+{% assign top_img = page.top_img | default: bf.default_top_img %}
+{% endif %}
+{% endif %}
+{% assign header_class = 'not-top-img' %}
+{% assign bg_img = '' %}
+{% if top_img != false and top_img != nil %}
+{% assign bg_img = site | bf_bg_path: top_img %}
+{% if pt == 'home' %}{% assign header_class = 'full_page' %}
+{% elsif pt == 'post' %}{% assign header_class = 'post-bg' %}
+{% else %}{% assign header_class = 'not-home-page' %}{% endif %}
+{% endif %}
+<header class="{{ header_class }}{% if bf.nav.fixed %} fixed{% endif %}" id="page-header"{% if bg_img != '' %} style="{{ bg_img }}"{% endif %}>
+<nav id="nav">
+<span id="blog-info">
+{% if bf.nav.logo %}<a class="nav-site-title" href="{{ '/' | relative_url }}"><img class="site-icon" src="{{ bf.nav.logo | relative_url }}" alt="Logo">{% if bf.nav.display_title %}<span class="site-name">{{ site.title }}</span>{% endif %}</a>
+{% else %}<a class="nav-site-title" href="{{ '/' | relative_url }}">
+{% if bf.nav.display_title %}<span class="site-name">{{ site.title }}</span>{% endif %}
+</a>{% endif %}
+{% if pt == 'post' and bf.nav.display_post_title %}
+<a class="nav-page-title" href="{{ '/' | relative_url }}">
+<span class="site-name">{{ page.title | default: site.title }}</span>
+<span class="site-name">
+<i class="fa-solid fa-circle-arrow-left">
+</i>
+<span>  {{ site | t: 'post.back_to_home' }}</span>
+</span>
+</a>
+{% endif %}
+</span>
+<div id="menus">
+{% if bf.search.use %}
+<div id="search-button">
+<span class="site-page social-icon search">
+<i class="fas fa-search fa-fw">
+</i>
+<span> {{ site | t: 'search.title' }}</span>
+</span>
+</div>
+{% endif %}
+{% if bf.menu %}
+{% include header/menu.html %}
+<div id="toggle-menu">
+<span class="site-page">
+<i class="fas fa-bars fa-fw">
+</i>
+</span>
+</div>
+{% endif %}
+</div>
+</nav>
+{% if top_img != false and top_img != nil %}
+{% if pt == 'post' %}
+{% include header/post-info.html %}
+{% elsif pt == 'home' %}
+<div id="site-info">
+<h1 id="site-title">{{ site.title }}</h1>
+{% if bf.subtitle.enable %}
+<div id="site-subtitle">
+<span id="subtitle"></span>
+</div>
+{% endif %}
+{% if bf.social %}
+<div id="site_social_icons">
+{% include header/social.html %}
+</div>
+{% endif %}
+</div>
+<div id="scroll-down">
+<i class="fas fa-angle-down scroll-down-effects">
+</i>
+</div>
+{% else %}
+<div id="page-site-info">
+<h1 id="site-title">{{ page.title | default: page.tag | default: page.category }}</h1>
+</div>
+{% endif %}
+{% else %}
+{% if pt != 'post' %}
+<h1 class="title-seo">{{ page.title | default: page.tag | default: page.category | default: site.title }}</h1>
+{% endif %}
+{% endif %}
+</header>

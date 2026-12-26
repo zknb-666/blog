@@ -1,0 +1,60 @@
+{% comment %} Port of layout/includes/third-party/chat/index.pug (chatra / crisp / tidio / knocket) {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% if bf.chat and bf.chat.use %}
+{% case bf.chat.use %}
+{% when 'chatra' %}
+<script>
+  (() => {
+    window.ChatraSetup = { siteId: {{ bf.chat.chatra.id | bf_json }}, ...{{ bf.chat.chatra.option | bf_json_obj }} }
+    const chatButton = document.getElementById('chat-btn')
+    if (chatButton) chatButton.style.display = 'block'
+    const loadChatra = () => {
+      if (window.Chatra) return
+      const script = document.createElement('script')
+      script.src = 'https://cdn.chatra.com/chatra.js'
+      script.async = true
+      document.head.appendChild(script)
+    }
+    const showChat = () => { if (window.Chatra) window.Chatra('open') }
+    {% if bf.chat.chatra.hide_on_mobile %}
+    if (/Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) { if (chatButton) chatButton.style.display = 'none' }
+    {% endif %}
+    chatButton && btf.addEventListenerPjax(chatButton, 'click', () => { loadChatra(); showChat() })
+  })()
+</script>
+{% when 'crisp' %}
+<script>
+  (() => {
+    window.$crisp = []
+    window.CRISP_WEBSITE_ID = {{ bf.chat.crisp.website_id | bf_json }}
+    const chatButton = document.getElementById('chat-btn')
+    if (chatButton) chatButton.style.display = 'block'
+    const loadCrisp = () => {
+      if (window.CRISP_TOKEN_CLIENT) return
+      const script = document.createElement('script')
+      script.src = 'https://client.crisp.chat/l.js'
+      script.async = true
+      document.head.appendChild(script)
+      window.$crisp.push(['do', 'chat:show'])
+    }
+    chatButton && btf.addEventListenerPjax(chatButton, 'click', loadCrisp)
+  })()
+</script>
+{% when 'tidio' %}
+<script src="//code.tidio.co/{{ bf.chat.tidio.public_key }}.js" async></script>
+{% when 'knocket' %}
+<script>
+  (() => {
+    const chatButton = document.getElementById('chat-btn')
+    if (chatButton) chatButton.style.display = 'block'
+    const loadKnocket = () => {
+      const script = document.createElement('script')
+      script.src = 'https://cdn.knocket.com/embed.js'
+      script.setAttribute('data-site-id', {{ bf.chat.knocket.site_id | bf_json }})
+      document.head.appendChild(script)
+    }
+    chatButton && btf.addEventListenerPjax(chatButton, 'click', loadKnocket)
+  })()
+</script>
+{% endcase %}
+{% endif %}

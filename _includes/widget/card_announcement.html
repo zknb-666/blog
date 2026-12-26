@@ -1,0 +1,11 @@
+{% assign bf = site.data.butterfly %}
+{% if bf.aside.card_announcement.enable %}
+<div class="card-widget card-announcement">
+<div class="item-headline">
+<i class="fas fa-bullhorn fa-shake">
+</i>
+<span>{{ site | t: 'aside.card_announcement' }}</span>
+</div>
+<div class="announcement_content">{{ bf.aside.card_announcement.content }}</div>
+</div>
+{% endif %}

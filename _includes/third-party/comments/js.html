@@ -1,0 +1,21 @@
+{% comment %} Port of layout/includes/third-party/comments/js.pug — loader per provider {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% assign use = bf.comments.use %}
+{% assign lazy = bf.comments.lazyload %}
+{% assign first = use | first %}
+{% for name in use %}
+{% case name %}
+{% when 'Giscus' %}{% include third-party/comments/giscus.html name=name first=first lazy=lazy %}
+{% when 'Utterances' %}{% include third-party/comments/utterances.html name=name first=first lazy=lazy %}
+{% when 'Disqus' %}{% include third-party/comments/disqus.html name=name first=first lazy=lazy %}
+{% when 'Gitalk' %}{% include third-party/comments/gitalk.html name=name first=first lazy=lazy %}
+{% when 'Valine' %}{% include third-party/comments/valine.html name=name first=first lazy=lazy %}
+{% when 'Waline' %}{% include third-party/comments/waline.html name=name first=first lazy=lazy %}
+{% when 'Twikoo' %}{% include third-party/comments/twikoo.html name=name first=first lazy=lazy %}
+{% when 'Livere' %}{% include third-party/comments/misc.html name='Livere' lazy=lazy %}
+{% when 'Disqusjs' %}{% include third-party/comments/misc.html name='Disqusjs' first=first lazy=lazy %}
+{% when 'Facebook Comments' %}{% include third-party/comments/misc.html name='Facebook Comments' %}
+{% when 'Remark42' %}{% include third-party/comments/misc.html name='Remark42' first=first lazy=lazy %}
+{% when 'Artalk' %}{% include third-party/comments/misc.html name='Artalk' first=first lazy=lazy %}
+{% endcase %}
+{% endfor %}

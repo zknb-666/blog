@@ -1,0 +1,33 @@
+{% assign bf = site.data.butterfly %}
+{% if bf.aside.card_post_series.enable %}
+<div class="card-widget card-post-series">
+<div class="item-headline">
+<i class="fa-solid fa-layer-group">
+</i>
+<span>{% if bf.aside.card_post_series.series_title %}{{ page.series }}{% else %}{{ site | t: 'aside.card_post_series' }}{% endif %}</span>
+</div>
+<div class="aside-list">
+{% for p in site | bf_series_posts: page.series %}
+{% assign no_title = site | t: 'no_title' %}
+{% assign title = p.title | default: no_title %}
+{% assign no_cover = false %}
+{% if p.cover == false or bf.cover.aside_enable == false %}{% assign no_cover = true %}{% endif %}
+<div class="aside-list-item{% if no_cover %} no-cover{% endif %}">
+{% if p.cover and bf.cover.aside_enable %}
+<a class="thumbnail" href="{{ p.url | relative_url }}" title="{{ title }}">
+{% if p.cover_type == 'img' %}
+<img src="{{ p.cover | relative_url }}" onerror="this.onerror=null;this.src='{{ bf.error_img.post_page | relative_url }}'" alt="{{ title }}"/>
+{% else %}
+<div style="background: {{ p.cover }}"></div>
+{% endif %}
+</a>
+{% endif %}
+<div class="content">
+<a class="title" href="{{ p.url | relative_url }}" title="{{ title }}">{{ title }}</a>
+<time datetime="{{ p.date | bf_date_xml }}" title="{{ site | t: 'post.created' }} {{ p.date | bf_full_date: site }}">{{ p.date | bf_date: site }}</time>
+</div>
+</div>
+{% endfor %}
+</div>
+</div>
+{% endif %}

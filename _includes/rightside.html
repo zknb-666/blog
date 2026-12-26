@@ -1,0 +1,81 @@
+{% comment %} Port of layout/includes/rightside.pug {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% assign pt = include.pt | default: 'page' %}
+{% assign order = bf.rightside_item_order %}
+{% assign hide_items = 'readmode,translate,darkmode,hideAside' %}
+{% assign show_items = 'toc,chat,comment' %}
+{% if order.enable and order.hide %}{% assign hide_items = order.hide %}{% endif %}
+{% if order.enable and order.show %}{% assign show_items = order.show %}{% endif %}
+{% assign need_cog = false %}
+{% if order.enable and order.hide %}
+{% assign need_cog = true %}
+{% else %}
+{% if pt == 'post' and (bf.readmode or bf.translate.enable or bf.darkmode.enable and bf.darkmode.button) %}{% assign need_cog = true %}{% endif %}
+{% if bf.translate.enable or bf.darkmode.enable and bf.darkmode.button %}{% assign need_cog = true %}{% endif %}
+{% endif %}
+{% assign has_toc = false %}
+{% if bf.aside.enable and page.aside != false %}
+{% if pt == 'post' %}{% assign toc_on = bf.toc.post %}{% elsif pt == 'page' %}{% assign toc_on = bf.toc.page %}{% else %}{% assign toc_on = false %}{% endif %}
+{% if page.toc != nil %}{% assign toc_on = page.toc %}{% endif %}
+{% if toc_on and page.content and page.content contains '<h' %}{% assign has_toc = page.content | bf_has_toc? %}{% endif %}
+{% endif %}
+<div id="rightside">
+<div id="rightside-config-hide">
+{% assign hide_arr = hide_items | split: ',' %}
+{% for item in hide_arr %}
+{% assign item = item | strip %}
+{% if item == 'readmode' and pt == 'post' and bf.readmode %}
+<button id="readmode" type="button" title="{{ site | t: 'rightside.readmode_title' }}">
+<i class="fas fa-book-open">
+</i>
+</button>
+{% elsif item == 'translate' and bf.translate.enable %}
+<button id="translateLink" type="button" title="{{ site | t: 'rightside.translate_title' }}">{{ bf.translate.default }}</button>
+{% elsif item == 'darkmode' and bf.darkmode.enable and bf.darkmode.button %}
+<button id="darkmode" type="button" title="{{ site | t: 'rightside.night_mode_title' }}">
+<i class="fas fa-adjust">
+</i>
+</button>
+{% elsif item == 'hideAside' and bf.aside.enable and bf.aside.button and page.aside != false %}
+<button id="hide-aside-btn" type="button" title="{{ site | t: 'rightside.aside' }}">
+<i class="fas fa-arrows-alt-h">
+</i>
+</button>
+{% endif %}
+{% endfor %}
+</div>
+<div id="rightside-config-show">
+{% if need_cog %}
+<button id="rightside-config" type="button" title="{{ site | t: 'rightside.setting' }}">
+<i class="fas fa-cog{% if bf.rightside_config_animation %} fa-spin{% endif %}">
+</i>
+</button>
+{% endif %}
+{% assign show_arr = show_items | split: ',' %}
+{% for item in show_arr %}
+{% assign item = item | strip %}
+{% if item == 'toc' and has_toc %}
+<button class="close" id="mobile-toc-button" type="button" title="{{ site | t: 'rightside.toc' }}">
+<i class="fas fa-list-ul">
+</i>
+</button>
+{% elsif item == 'chat' and bf.chat and bf.chat.rightside_button and bf.chat.use %}
+<button id="chat-btn" type="button" title="{{ site | t: 'rightside.chat' }}" style="display:none">
+<i class="fas fa-message">
+</i>
+</button>
+{% elsif item == 'comment' and bf.comments.use.size > 0 and page.comments != false %}
+<a id="to_comment" href="#post-comment" title="{{ site | t: 'rightside.scroll_to_comment' }}">
+<i class="fas fa-comments">
+</i>
+</a>
+{% endif %}
+{% endfor %}
+<button id="go-up" type="button" title="{{ site | t: 'rightside.back_to_top' }}">
+<span class="scroll-percent">
+</span>
+<i class="fas fa-arrow-up">
+</i>
+</button>
+</div>
+</div>

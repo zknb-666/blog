@@ -1,0 +1,13 @@
+{% assign bf = site.data.butterfly %}
+{% if bf.aside.card_tags.enable and site.tags.size > 0 %}
+<div class="card-widget card-tags">
+<div class="item-headline">
+<i class="fas fa-tags">
+</i>
+<span>{{ site | t: 'aside.card_tags' }}</span>
+</div>
+<div class="card-tag-cloud">
+{{ site | bf_tag_cloud }}
+</div>
+</div>
+{% endif %}

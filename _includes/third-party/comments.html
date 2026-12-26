@@ -1,0 +1,44 @@
+{% comment %} Port of layout/includes/third-party/comments/index.pug (container) {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% assign use = bf.comments.use %}
+{% if use.size > 0 %}
+<hr class="custom-hr">
+<div id="post-comment">
+<div class="comment-head">
+<div class="comment-headline">
+<i class="fas fa-comments fa-fw">
+</i>
+<span> {{ site | t: 'comment' }}</span>
+</div>
+{% if use.size > 1 %}
+<div class="comment-switch">
+<span class="first-comment">{{ use | first }}</span>
+<span id="switch-btn">
+</span>
+<span class="second-comment">{{ use | last }}</span>
+</div>
+{% endif %}
+</div>
+<div class="comment-wrap">
+{% for name in use %}
+<div>
+{% case name %}
+{% when 'Disqus' %}<div id="disqus_thread"></div>
+{% when 'Valine' %}<div id="vcomment" class="vcomment"></div>
+{% when 'Disqusjs' %}<div id="disqusjs-wrap"></div>
+{% when 'Livere' %}<div id="lv-container" data-id="city" data-uid="{{ bf.livere.uid }}"><livere-comment client-id="{{ bf.livere.uid }}"></livere-comment></div>
+{% when 'Gitalk' %}<div id="gitalk-container"></div>
+{% when 'Utterances' %}<div id="utterances-wrap"></div>
+{% when 'Twikoo' %}<div id="twikoo-wrap"></div>
+{% when 'Waline' %}<div id="waline-wrap"></div>
+{% when 'Giscus' %}<div id="giscus-wrap"></div>
+{% when 'Facebook Comments' %}
+<div class="fb-comments" data-colorscheme="{% if bf.display_mode == 'dark' %}dark{% else %}light{% endif %}" data-numposts="{{ bf.facebook_comments.num_posts | default: 10 }}" data-order-by="{{ bf.facebook_comments.order_by | default: 'social' }}" data-width="100%"></div>
+{% when 'Remark42' %}<div id="remark42"></div>
+{% when 'Artalk' %}<div id="artalk-wrap"></div>
+{% endcase %}
+</div>
+{% endfor %}
+</div>
+</div>
+{% endif %}

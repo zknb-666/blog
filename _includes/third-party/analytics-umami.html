@@ -1,0 +1,30 @@
+{% comment %} Port of layout/includes/third-party/umami_analytics.pug {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% if bf.umami_analytics.enable %}
+<script>
+  (() => {
+    const getUmamiUrl = () => {
+      if ({{ bf.umami_analytics.js_url | bf_json }}) return {{ bf.umami_analytics.js_url | bf_json }}
+      return {{ bf.umami_analytics.website_id | slice: 0, 2 | prepend: 'https://umami.com/' | bf_json }} ? '{{ bf.umami_analytics.website_id | slice: 0, 2 }}.umami.is/script.js' : 'https://umami.com/script.js'
+    }
+    const script = document.createElement('script')
+    script.src = getUmamiUrl()
+    script.setAttribute('data-website-id', {{ bf.umami_analytics.website_id | bf_json }})
+    script.async = true
+    document.head.appendChild(script)
+    const getPV = async(el) => {
+      try {
+        const res = await fetch('{{ bf.umami_analytics.website_id | slice: 0, 2 }}.umami.is/api/stats/pageviews?website={{ bf.umami_analytics.website_id }}')
+        const data = await res.json()
+        el.textContent = data.value ?? 0
+      } catch (e) { console.error(e) }
+    }
+    const uv = document.getElementById('umami-site-uv')
+    const pv = document.getElementById('umami-site-pv')
+    const pagePv = document.getElementById('umamiPV')
+    if (uv) getPV(uv)
+    if (pv) getPV(pv)
+    if (pagePv) getPV(pagePv)
+  })()
+</script>
+{% endif %}

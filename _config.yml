@@ -1,82 +1,104 @@
-# Basic
+# =============================================================================
+# Jekyll site configuration — Butterfly theme port
+# Maps to Hexo's `_config.yml`. Theme options live in `_data/butterfly.yml`.
+# =============================================================================
+
+# Site settings (Hexo: title / subtitle / description / author / language / timezone)
 title: KevinZの破站
 subtitle: Blog
 description: 欢迎来到KevinZの破站~
-# 头像里面的标题
-avatarTitle: 点击
-# 头像里面的描述
-avatarDesc: 进入博客主页
-url: "https://blog.zknb.cf"
+keywords: blog
+author: KevinZ
+email: 2865467965@qq.com
 
-# 博客是否自动生成目录，false为不生成
-enableToc: true
+lang: zh-CN            # Hexo: language
+timezone: Asia/Shanghai # Hexo: timezone
 
-#Background  
-background: https://imgapi.cn/api.php?zd=zsy&fl=dongman
+# URL (keep in sync with the Hexo benchmark so absolute links are identical)
+url: "https://blog.zknb.top"
+baseurl: ""
 
-# Comment
-comment:
-    livere: KZBTlPdTKUrttT2iv2Vx  # https://www.livere.com
-    #disqus: zknb
-    #changyan: {appid: cywbOTzo8, conf: prod_4b0b4f9618f5c8510c3dac7597ffc448}   # http://changyan.kuaizhan.com/ 请进入 后台->安装畅言->通用代码安装 在代码处获取appid和conf
-    #beaudar: {repo: zknb-666/comments, branch: main, issue-term: pathname, theme: github-light,crossorigin: anonymous}   #https://beaudar.lipk.org
+# Output (Hexo: permalink / tag_dir / category_dir / archive_dir)
+permalink: /:year/:month/:day/:title/
+tag_dir: tags
+category_dir: categories
+archive_dir: archives
 
-# Social
-social:
-    QQ: 2865467965
-    bilibili: 343816815
-    #weibo: 5366874726 
-    gitee: zknb-666
-    github: zknb-666
-    # zhihu: panpanleopard
-    # twitter: 
-    mail: 2865467965@qq.com
+# Pagination (Hexo: index_generator.per_page / per_page / pagination_dir)
+per_page: 20
+index_posts_per_page: 20
+archive_per_page: 20
+tag_per_page: 20
+category_per_page: 20
 
-#Music
-meting:
-    autohide: true
-    server: tencent
-    type: playlist
-    id: 2139464986
-    theme: ff0000
-    api: https://api.injahow.cn/meting/?server=:server&type=:type&id=:id&r=:r
+# Dates (Hexo: date_format / time_format)
+date_format: "%Y-%m-%d"
+time_format: "%H:%M:%S"
+full_date_format: "%Y-%m-%d %H:%M:%S"
 
-# 百度统计 
-# 使用博客模板请去掉或者更换 id 
-baidu:
-    id: 1dcd2e7b4004f0ffde16aa82c7bac2b7
-    
-# Google Analytics - 已禁用
-# 使用博客模板请去掉或者更换 id
-#ga:
-#   id: UA-84134159-3  
-#   host: auto
-
-
-# 《----------------- 上面的信息修改成你自己的 ---------------------------》
-
-permalink: /:year/:month/:title/
-# Format
+# Markdown (Hexo: marked). Code blocks are post-processed into Hexo's
+# `figure.highlight` structure by `_plugins/butterfly/markdown.rb`.
+markdown: kramdown
 highlighter: rouge
 
-textColor: #FF0000
+kramdown:
+  input: GFM
+  auto_ids: true
+  auto_id_prefix: ""
+  auto_id_stripping: false
+  syntax_highlighter: rouge
+  hard_wrap: false
+  entity_output: as_char
+  toc_levels: "1..6"
+  footnote_nr: 1
+  smart_quotes: "lsquo,rsquo,ldquo,rdquo"
+  guess_lang: false
 
-# supported colors: blue, green, purple, red, orange or slate. If you need clear, leave it empty.
-cover_color: clear
+rouge:
+  css_class: ""
 
-# The blog button should not be removed.
-blog_button:
-    title: KevinZ
+# Build settings
+plugins:
+  - jekyll-feed
 
-# Navigation buttons in the front page.
-nav:
-    - {title: 文章, description: 杂七杂八的东西, url: '/archive/'}   
-    - {title: 标签, description: 杂七杂八的分类, url: '/tags/'}            
-    - {title: 关于我, description: 一个废物, url: '/about/'}
-    - {title: 下载站, description: 垃圾堆, url: 'https://pan.zknb.cf'}   
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - tests/
+  - tools/
+  - README.md
+  - CHANGELOG.md
 
-# Pagination
-gems: [jekyll-paginate,jekyll-sitemap]
-paginate: 20
-paginate_path: "page/:num/"
-plugins: [jekyll-paginate]
+include:
+  - _pages
+
+# Post defaults (Hexo: default_layout / post_meta defaults)
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      comments: true
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+# Empty collections (we generate tag/category/archive pages ourselves so that
+# URLs match Hexo exactly, including nested categories)
+collections:
+  posts:
+    output: true
+
+# Disable Jekyll's own category/tag handling interfering with ours
+safe: false

@@ -1,0 +1,52 @@
+{% comment %} Port of layout/includes/third-party/effect.pug (background / click effects) {% endcomment %}
+{% assign bf = site.data.butterfly %}
+{% if bf.canvas_ribbon.enable %}
+<script size="{{ bf.canvas_ribbon.size }}" alpha="{{ bf.canvas_ribbon.alpha }}" zIndex="{{ bf.canvas_ribbon.zIndex }}" click_to_change="{{ bf.canvas_ribbon.click_to_change }}" src="{{ site | bf_cdn: 'ribbon.js', '1.0.0', 'dist/ribbon.min.js' }}" data-mobile="{{ bf.canvas_ribbon.mobile }}"></script>
+{% endif %}
+{% if bf.canvas_fluttering_ribbon.enable %}
+<script canvas_width="{{ bf.canvas_fluttering_ribbon.canvas_width | default: 150 }}" canvas_height="{{ bf.canvas_fluttering_ribbon.canvas_height | default: 200 }}" src="{{ site | bf_cdn: 'canvas-flower', '1.0.0', 'dist/canvas-flower.min.js' }}" data-mobile="{{ bf.canvas_fluttering_ribbon.mobile }}"></script>
+{% endif %}
+{% if bf.canvas_nest.enable %}
+<script color="{{ bf.canvas_nest.color }}" opacity="{{ bf.canvas_nest.opacity }}" zIndex="{{ bf.canvas_nest.zIndex }}" count="{{ bf.canvas_nest.count }}" src="{{ site | bf_cdn: 'canvas-nest.js', '2.0.4', 'dist/canvas-nest.min.js' }}" data-mobile="{{ bf.canvas_nest.mobile }}"></script>
+{% endif %}
+{% if bf.fireworks.enable %}
+<script src="{{ site | bf_cdn: 'animejs', '3.2.1', 'lib/anime.min.js' }}"></script>
+<script src="{{ site | bf_cdn: '@kjgl77/click-fireworks', '1.0.0', 'dist/index.umd.js' }}"></script>
+<script>
+  function clickFireworks() {
+    const options = { zIndex: {{ bf.fireworks.zIndex | default: 9999 }}, mobile: {{ bf.fireworks.mobile | default: false }} }
+    if (window.clickFireworks) window.clickFireworks(options)
+  }
+  clickFireworks()
+  btf.addGlobalFn('pjaxComplete', clickFireworks, 'fireworks')
+</script>
+{% endif %}
+{% if bf.click_heart.enable %}
+<script src="{{ site | bf_cdn: '@hidehalo/click-heart', '1.0.0', 'dist/click-heart.min.js' }}" async="async" data-mobile="{{ bf.click_heart.mobile }}"></script>
+{% endif %}
+{% if bf.clickShowText.enable %}
+<script id="click-show-text" src="{{ site | bf_cdn: 'click-show-text', '1.0.0', 'dist/index.min.js' }}" data-mobile="{{ bf.clickShowText.mobile }}" data-text="{{ bf.clickShowText.text | join: ',' }}" data-fontsize="{{ bf.clickShowText.fontSize }}" data-random="{{ bf.clickShowText.random }}" async></script>
+{% endif %}
+{% if bf.activate_power_mode.enable %}
+<script>
+  (async () => {
+    const activatePowerMode = await btf.getScript({{ site | bf_cdn: 'activate-power-mode', '1.0.0', 'dist/activate-power-mode.min.js' | bf_json }})
+    const COLOR_LIST = ['#409eff', '#ff0000', '#ff99cc', '#3333cc', '#00ccff', '#9933ff', '#ff6633', '#336699', '#ff0099', '#cc99ff', '#ffcc00', '#009966', '#99cc00', '#ff3399', '#00ffcc']
+    const config = { colorful: {{ bf.activate_power_mode.colorful | default: true }}, shake: {{ bf.activate_power_mode.shake | default: true }}, mobile: {{ bf.activate_power_mode.mobile | default: false }} }
+    const el = document.getElementById('article-container')
+    if (!el) return
+    el.addEventListener('input', () => {
+      if (!config.mobile && /Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) return
+      const selection = window.getSelection()
+      if (selection && selection.rangeCount > 0) {
+        const range = selection.getRangeAt(0)
+        const rect = range.getBoundingClientRect()
+        const { x, y } = rect
+        activatePowerMode.circle.colorful = config.colorful && COLOR_LIST
+        activatePowerMode.shake = config.shake
+        activatePowerMode.render(x, y)
+      }
+    })
+  })()
+</script>
+{% endif %}
