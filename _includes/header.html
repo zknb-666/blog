@@ -97,7 +97,7 @@
 </div>
 {% else %}
 <div id="page-site-info">
-<h1 id="site-title">{{ page.title | default: page.tag | default: page.category }}</h1>
+<h1 id="site-title">{% if pt == 'archive' %}{{ site | bf_archive_title: page }}{% else %}{{ page.title | default: page.tag | default: page.category }}{% endif %}</h1>
 </div>
 {% endif %}
 {% else %}
