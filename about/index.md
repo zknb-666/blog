@@ -1,7 +1,6 @@
 ---
 title: 关于我
 date: 2022-03-18 00:00:00 +0800
-top_img: /img/cover-5.svg
 ---
 # 废柴
 

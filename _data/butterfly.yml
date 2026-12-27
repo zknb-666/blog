@@ -80,7 +80,7 @@ avatar:
 disable_top_img: false
 
 # 页面未设置横幅图片时，显示 default_top_img / If the banner of page not setting, it will show the default_top_img
-default_top_img: /img/cover-6.svg
+default_top_img: https://imgapi.cn/api.php?zd=zsy&fl=dongman
 
 # 首页横幅图片 / The banner image of index page
 index_img: https://imgapi.cn/api.php?zd=zsy&fl=dongman
@@ -105,7 +105,7 @@ category_img: https://imgapi.cn/api.php?zd=zsy&fl=dongman
 category_per_img: https://imgapi.cn/api.php?zd=zsy&fl=dongman
 
 # 页脚背景图片 / The background image of footer
-footer_img: /img/top-img.svg
+footer_img: https://imgapi.cn/api.php?zd=zsy&fl=dongman
 
 # 网站背景 / Website Background
 # 可设置为颜色、图片 URL，或包含颜色和/或图片 URL 的数组 / Can set it to color, image URL or an array containing colors and/or image URLs
