@@ -274,7 +274,7 @@ module Butterfly
       size = min_font + ((max_font - min_font) * ratio)
       style = "font-size: #{fmt_size(size)}em;"
       style += " color: #{mix_color('#999', '#99a9bf', ratio)}"
-      href = encode_url(url_for(site, tag_url(site, name)))
+      href = url_for(site, tag_url(site, name))
       "<a href=\"#{href}\" style=\"#{style}\">#{name}</a>"
     end.join("\n")
   end
@@ -307,7 +307,7 @@ module Butterfly
       ratio = length != 0 ? sizes.index(count).to_f / length : 0
       size = min_font + ((max_font - min_font) * ratio)
       color = "rgb(#{[rand(201), 50].max}, #{[rand(201), 50].max}, #{[rand(201), 50].max})"
-      href = encode_url(url_for(site, tag_url(site, name)))
+      href = url_for(site, tag_url(site, name))
       "<a href=\"#{href}\" class=\"tag-cloud-item\" " \
         "style=\"font-size: #{fmt_size(size)}#{unit}; background-color: #{color};\">#{name}</a>"
     end.join('')
