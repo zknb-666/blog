@@ -29,7 +29,9 @@
 {% include widget/index.html pt=pt %}
 {% endif %}
 </main>
-<footer id="footer"{% if bf.footer_img %} style="{{ site | bf_bg_path: bf.footer_img }}"{% endif %}>
+{% assign footer_bg = bf.footer_img %}
+{% if pt == 'post' %}{% assign footer_bg = page.top_img | default: page.cover | default: footer_bg %}{% endif %}
+<footer id="footer"{% if footer_bg %} style="{{ site | bf_bg_path: footer_bg }}"{% endif %}>
 {% include footer.html %}
 </footer>
 </div>
