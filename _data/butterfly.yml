@@ -255,7 +255,7 @@ related_post:
 # 1：“下一篇文章”链接到较早的文章 / 1: The 'next post' will link to old post
 # 2：“下一篇文章”链接到较新的文章 / 2: The 'next post' will link to new post
 # false：禁用文章分页 / false: disable pagination
-post_pagination: 1
+post_pagination: 2
 
 # 显示文章过期提醒 / Displays outdated notice for a post
 noticeOutdate:
