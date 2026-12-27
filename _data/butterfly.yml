@@ -83,34 +83,34 @@ disable_top_img: false
 default_top_img: /img/cover-6.svg
 
 # 首页横幅图片 / The banner image of index page
-index_img:  https://imgapi.cn/api.php?zd=zsy&fl=dongman
+index_img: https://imgapi.cn/api.php?zd=zsy&fl=dongman
 
 # 归档页横幅图片 / The banner image of archive page
-archive_img:
+archive_img: https://imgapi.cn/api.php?zd=zsy&fl=dongman
 
 # 注意：指单个标签页，不是标签汇总页 / Note: tag page, not tags page
-tag_img:
+tag_img: https://imgapi.cn/api.php?zd=zsy&fl=dongman
 
 # 标签页横幅图片，可为每个标签单独设置 / The banner image of tag page, you can set the banner image for each tag
 # 格式 / Format:
 #  - tag name: xxxxx
-tag_per_img:
+tag_per_img: https://imgapi.cn/api.php?zd=zsy&fl=dongman
 
 # 注意：指单个分类页，不是分类汇总页 / Note: category page, not categories page
-category_img:
+category_img: https://imgapi.cn/api.php?zd=zsy&fl=dongman
 
 # 分类页横幅图片，可为每个分类单独设置 / The banner image of category page, you can set the banner image for each category
 # 格式 / Format:
 #  - category name: xxxxx
-category_per_img:
+category_per_img: https://imgapi.cn/api.php?zd=zsy&fl=dongman
 
 # 页脚背景图片 / The background image of footer
-footer_img: false
+footer_img: true
 
 # 网站背景 / Website Background
 # 可设置为颜色、图片 URL，或包含颜色和/或图片 URL 的数组 / Can set it to color, image URL or an array containing colors and/or image URLs
 # 使用数组时，每次加载都会随机选择一个背景 / If an array is provided, a random background will be selected from the array on each load
-background:
+background: https://imgapi.cn/api.php?zd=zsy&fl=dongman
 
 cover:
   # 是否禁用对应位置的封面 / Disable the cover or not
