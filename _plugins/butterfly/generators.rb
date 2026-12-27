@@ -267,8 +267,8 @@ module Jekyll
           d['cover'] = cover
           d['cover_type'] = ::Butterfly.image?(cover) ? 'img' : nil if cover
           d['updated_time'] = d['updated'] || p.date
-          d['prev'] = i.positive? ? posts[i - 1] : nil
-          d['next'] = i < posts.length - 1 ? posts[i + 1] : nil
+          d['prev_post'] = i.positive? ? posts[i - 1] : nil
+          d['next_post'] = i < posts.length - 1 ? posts[i + 1] : nil
         end
       end
     end

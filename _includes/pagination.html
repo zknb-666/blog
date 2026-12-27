@@ -3,11 +3,11 @@
 {% assign bf = site.data.butterfly %}
 {% if bf.post_pagination %}
 {% if bf.post_pagination == 2 %}
-{% assign p_prev = page.next %}
-{% assign p_next = page.prev %}
+{% assign p_prev = page.next_post %}
+{% assign p_next = page.prev_post %}
 {% else %}
-{% assign p_prev = page.prev %}
-{% assign p_next = page.next %}
+{% assign p_prev = page.prev_post %}
+{% assign p_next = page.next_post %}
 {% endif %}
 {% if p_prev or p_next %}
 <nav class="pagination-post" id="pagination">
